@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Paul Green — Creative Director</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#0d1117;
+  --green:#4a8c50;
+  --orange:#e8520a;
+  --cream:#f0ebe2;
+  --gray:rgba(240,235,226,0.5);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--navy);color:var(--cream);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;}
+
+/* IMAGE LIGHTBOX */
+#imgLightbox{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,0.95);cursor:zoom-out;align-items:center;justify-content:center;}
+#imgLightbox.open{display:flex;}
+#imgLightbox img{max-width:92vw;max-height:92vh;object-fit:contain;box-shadow:0 0 80px rgba(0,0,0,0.8);}
+#imgLightboxClose{position:absolute;top:24px;right:32px;font-size:32px;color:rgba(240,235,226,0.5);cursor:pointer;line-height:1;transition:color 0.2s;user-select:none;}
+#imgLightboxClose:hover{color:#f0ebe2;}
+#imgLightboxHint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(240,235,226,0.3);white-space:nowrap;}
+
+/* TICKER */
+.ticker-wrap{background:var(--orange);overflow:hidden;padding:14px 0;white-space:nowrap;}
+.ticker-track{display:inline-flex;gap:24px;animation:ticker 30s linear infinite;}
+.ticker-track span{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:var(--navy);}
+.ticker-dot{opacity:0.5;}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  padding:20px 48px;
+  background:linear-gradient(to bottom,rgba(13,17,23,0.98),rgba(13,17,23,0));
+  transition:background 0.3s;
+}
+nav.scrolled{background:rgba(13,17,23,0.98);border-bottom:1px solid rgba(240,235,226,0.06);}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.12em;color:var(--cream);text-decoration:none;}
+.nav-links{display:flex;gap:36px;list-style:none;justify-content:center;}
+.nav-links a{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(240,235,226,0.6);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--cream);}
+.nav-links a.resume-link{color:var(--orange);border:1px solid rgba(232,82,10,0.5);padding:5px 14px;border-radius:2px;transition:background 0.2s,color 0.2s;}
+.nav-links a.resume-link:hover{background:var(--orange);color:#fff;}
+.nav-ctas{display:flex;gap:16px;justify-content:flex-end;align-items:center;}
+.nav-ctas a{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;transition:opacity 0.2s;}
+.nav-ctas a:hover{opacity:0.7;}
+.btn-ghost{color:var(--cream);border:1px solid rgba(240,235,226,0.3);padding:8px 20px;}
+.btn-solid{color:var(--navy);background:var(--cream);padding:9px 22px;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 48px 80px;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0d1117 0%,#111820 50%,#0a1a10 100%);}
+.hero-grain{position:absolute;inset:0;opacity:0.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");}
+.hero-content{position:relative;z-index:2;}
+.hero-eyebrow{font-size:10px;letter-spacing:0.35em;text-transform:uppercase;color:var(--orange);margin-bottom:24px;display:flex;align-items:center;gap:16px;}
+.hero-eyebrow::before{content:'';display:inline-block;width:32px;height:1px;background:var(--orange);}
+h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(72px,10vw,160px);line-height:0.92;letter-spacing:0.02em;color:var(--cream);margin-bottom:40px;}
+h1 em{font-family:'Playfair Display',serif;font-style:italic;color:var(--green);font-weight:400;}
+.hero-meta{display:flex;gap:64px;align-items:flex-end;}
+.hero-desc{max-width:480px;font-size:15px;line-height:1.75;color:var(--gray);}
+.hero-stats{display:flex;gap:40px;flex-shrink:0;}
+.stat{text-align:center;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:48px;letter-spacing:0.05em;color:var(--cream);line-height:1;}
+.stat-label{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray);margin-top:4px;}
+.scroll-cue{position:absolute;bottom:40px;right:48px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2;}
+.scroll-line{width:1px;height:60px;background:linear-gradient(to bottom,transparent,var(--orange));animation:scrollPulse 2s infinite;}
+@keyframes scrollPulse{0%,100%{opacity:0.4;transform:scaleY(0.8);}50%{opacity:1;transform:scaleY(1);}}
+
+/* WORK SECTION */
+.work-section{padding:120px 48px;}
+.section-header{display:flex;align-items:baseline;gap:24px;margin-bottom:64px;}
+.section-label{font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--orange);}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(28px,3vw,44px);color:var(--cream);}
+.project-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;}
+.project-card{position:relative;overflow:hidden;cursor:pointer;}
+.project-card img{transition:transform 0.6s ease;}
+.project-card:hover img{transform:scale(1.04);}
+.project-card:hover .card-overlay{background:linear-gradient(to top,rgba(13,17,23,0.99) 0%,rgba(13,17,23,0.35) 55%,rgba(13,17,23,0.1) 100%);}
+
+/* EXPERIENCE */
+.exp-section{padding:120px 48px;border-top:1px solid rgba(240,235,226,0.06);}
+.exp-grid{display:grid;grid-template-columns:1fr 2fr;gap:96px;align-items:start;}
+.exp-intro h2{font-family:'Playfair Display',serif;font-size:clamp(28px,2.5vw,40px);line-height:1.2;margin-bottom:20px;}
+.exp-intro p{font-size:14px;line-height:1.85;color:var(--gray);}
+.exp-list{display:flex;flex-direction:column;gap:0;}
+.exp-item{padding:32px 0;border-bottom:1px solid rgba(240,235,226,0.06);display:grid;grid-template-columns:1fr auto;gap:32px;align-items:start;}
+.exp-item:first-child{border-top:1px solid rgba(240,235,226,0.06);}
+.exp-role{font-family:'Playfair Display',serif;font-size:18px;color:var(--cream);margin-bottom:6px;}
+.exp-company{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--orange);margin-bottom:10px;}
+.exp-desc{font-size:13px;line-height:1.7;color:var(--gray);max-width:540px;}
+.exp-date{font-size:11px;letter-spacing:0.12em;color:var(--gray);text-align:right;white-space:nowrap;}
+
+/* TOOLS */
+
+/* CONTACT */
+.contact-section{padding:120px 48px;border-top:1px solid rgba(240,235,226,0.06);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:96px;}
+.contact-left h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,7vw,100px);line-height:0.92;letter-spacing:0.02em;margin-bottom:32px;}
+.contact-left h2 em{font-family:'Playfair Display',serif;font-style:italic;color:var(--green);}
+.contact-info{display:flex;flex-direction:column;gap:20px;margin-bottom:40px;}
+.contact-info-row{display:flex;gap:48px;}
+.contact-info-item .label{font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--orange);margin-bottom:6px;}
+.contact-info-item .value{font-size:13px;color:var(--cream);}
+.contact-social{display:flex;gap:20px;}
+.contact-social a{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray);text-decoration:none;transition:color 0.2s;}
+.contact-social a:hover{color:var(--cream);}
+.form-field{margin-bottom:16px;}
+.form-field label{display:block;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray);margin-bottom:8px;}
+.form-field input,.form-field textarea{width:100%;background:rgba(240,235,226,0.04);border:1px solid rgba(240,235,226,0.1);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:13px;padding:14px 18px;outline:none;transition:border-color 0.2s;}
+.form-field input:focus,.form-field textarea:focus{border-color:rgba(240,235,226,0.3);}
+.form-field textarea{resize:vertical;min-height:100px;}
+.form-field input::placeholder,.form-field textarea::placeholder{color:rgba(240,235,226,0.25);}
+.submit-btn{width:100%;background:var(--orange);color:var(--cream);border:none;font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;padding:18px;cursor:pointer;transition:opacity 0.2s;margin-top:8px;}
+.submit-btn:hover{opacity:0.85;}
+
+/* MODAL */
+#projModal{display:none;position:fixed;inset:0;z-index:200;background:rgba(8,11,16,0.97);overflow-y:auto;}
+.modal-inner{max-width:1100px;margin:0 auto;padding:80px 48px 120px;position:relative;}
+.modal-close{position:fixed;top:24px;right:32px;background:rgba(240,235,226,0.08);border:1px solid rgba(240,235,226,0.15);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.25em;text-transform:uppercase;padding:10px 20px;cursor:pointer;z-index:201;transition:all 0.2s;}
+.modal-close:hover{background:rgba(240,235,226,0.15);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* FOOTER */
+footer{padding:48px;border-top:1px solid rgba(240,235,226,0.06);display:flex;justify-content:space-between;align-items:center;}
+footer .left{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(240,235,226,0.3);}
+footer .right{font-size:11px;color:rgba(240,235,226,0.3);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">PG</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+
+    <li><a href="https://cowboyskiclub.com" target="_blank" class="csk">Cowboy Ski Club ↗</a></li>
+    <li><a href="PG_resume_2026.pdf" target="_blank" rel="noopener" class="resume-link">Resume ↓</a></li>
+  </ul>
+  <div class="nav-ctas">
+    <a href="https://linkedin.com/in/pg13creative/" target="_blank" class="btn-ghost">LinkedIn</a>
+    <a href="#contact" class="btn-solid">Let's Talk</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <img src="https://cdn.prod.website-files.com/64b98bcd51c16c2c0baee246/64c759a0c04c9db7cce34a3a_Mountain_palms_v4.png" 
+       alt="" 
+       style="position:absolute;bottom:0;right:0;width:60%;max-width:800px;opacity:0.18;z-index:1;pointer-events:none;object-fit:contain;object-position:bottom right;">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Creative Director · Art Director · Denver Roots, LA Lens</div>
+    <h1>Paul<br><em>Green.</em></h1>
+    <div class="hero-meta">
+      <p class="hero-desc">Creative Director and Art Director building brands that earn cultural space. NHL. Bud Light. CACTI. Breezy Golf. 7-Eleven. MLP. Ten years of making things people actually remember.</p>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Years</div></div>
+        <div class="stat"><div class="stat-num">12M</div><div class="stat-label">Views earned</div></div>
+        <div class="stat"><div class="stat-num">6</div><div class="stat-label">Major brands</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="scroll-line"></div></div>
+</section>
+
+<!-- ORANGE TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span>BUD LIGHT</span><span class="ticker-dot">·</span>
+    <span>APPAREL DESIGN</span><span class="ticker-dot">·</span>
+    <span>COWBOY SKI CLUB</span><span class="ticker-dot">·</span>
+    <span>BRAND STRATEGY</span><span class="ticker-dot">·</span>
+    <span>NASHVILLE PREDATORS</span><span class="ticker-dot">·</span>
+    <span>7-ELEVEN × BREEZY</span><span class="ticker-dot">·</span>
+    <span>CAMPAIGN CREATIVE</span><span class="ticker-dot">·</span>
+    <span>CACTI</span><span class="ticker-dot">·</span>
+    <span>ART DIRECTION</span><span class="ticker-dot">·</span>
+    <span>BABE WINE NFL</span><span class="ticker-dot">·</span>
+    <span>ILLUSTRATION</span><span class="ticker-dot">·</span>
+    <span>MLP BOUNCERS</span><span class="ticker-dot">·</span>
+    <!-- duplicate for seamless loop -->
+    <span>BUD LIGHT</span><span class="ticker-dot">·</span>
+    <span>APPAREL DESIGN</span><span class="ticker-dot">·</span>
+    <span>COWBOY SKI CLUB</span><span class="ticker-dot">·</span>
+    <span>BRAND STRATEGY</span><span class="ticker-dot">·</span>
+    <span>NASHVILLE PREDATORS</span><span class="ticker-dot">·</span>
+    <span>7-ELEVEN × BREEZY</span><span class="ticker-dot">·</span>
+    <span>CAMPAIGN CREATIVE</span><span class="ticker-dot">·</span>
+    <span>CACTI</span><span class="ticker-dot">·</span>
+    <span>ART DIRECTION</span><span class="ticker-dot">·</span>
+    <span>BABE WINE NFL</span><span class="ticker-dot">·</span>
+    <span>ILLUSTRATION</span><span class="ticker-dot">·</span>
+    <span>MLP BOUNCERS</span><span class="ticker-dot">·</span>
+  </div>
+</div>
+
+<!-- WORK -->
+<section class="work-section" id="work">
+  <div class="section-header">
+    <span class="section-label">Selected Work</span>
+    <h2 class="section-title">The campaigns.</h2>
+  </div>
+  <div class="project-grid">
+
+    <!-- Row 1: WM Phoenix Open (7) + Cowboy Ski Club (5) -->
+    <div class="project-card reveal" data-modal="wmpo-breezy" style="grid-column:span 7;height:420px;position:relative;overflow:hidden;cursor:pointer;">
+      <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/breezy_golf_x_wmpo_lifestyle_collection-20_tjqinx.jpg" alt="WM Phoenix Open x Breezy Golf" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.6s ease;">
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(13,17,23,0.96) 0%,rgba(13,17,23,0.2) 55%,rgba(13,17,23,0.05) 100%);"></div>
+      <div style="position:absolute;top:20px;right:20px;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:#f0ebe2;background:rgba(232,82,10,0.9);padding:5px 12px;">View Case Study →</div>
+      <div style="position:absolute;inset:0;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;">
+        <div style="font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:#e8520a;margin-bottom:10px;">Breezy Golf · WM Phoenix Open · Apparel</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:clamp(18px,2vw,30px);color:#f0ebe2;line-height:1.2;margin-bottom:10px;">WM Phoenix Open<br><em style="color:#4a8c50;">Breezy Golf Apparel</em></h3>
+        <p style="font-size:12px;color:rgba(240,235,226,0.6);line-height:1.6;margin-bottom:14px;">Tournament week apparel and lifestyle campaign shot on-site at TPC Scottsdale.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.4);padding:4px 12px;">Apparel Design</span>
+          <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.4);padding:4px 12px;">Lifestyle Shoot</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal" data-modal="cowboy-ski-club" style="grid-column:span 5;height:420px;position:relative;overflow:hidden;cursor:pointer;">
+      <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/428513300_1110733816624848_3317218628928142700_n_1_fi7up6.jpg" alt="Cowboy Ski Club" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;">
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(13,17,23,0.96) 0%,rgba(13,17,23,0.2) 55%,rgba(13,17,23,0.05) 100%);"></div>
+      <div style="position:absolute;top:20px;right:20px;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:#f0ebe2;background:rgba(232,82,10,0.9);padding:5px 12px;">View Case Study →</div>
+      <div style="position:absolute;inset:0;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;">
+        <div style="font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:#e8520a;margin-bottom:10px;">Founder · Brand Identity · Apparel · Colorado</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:clamp(18px,1.8vw,28px);color:#f0ebe2;line-height:1.2;margin-bottom:10px;">Cowboy Ski Club<br><em style="color:#4a8c50;">Cowboys were the original riders.</em></h3>
+        <p style="font-size:12px;color:rgba(240,235,226,0.6);line-height:1.6;margin-bottom:14px;">A western mountain lifestyle brand built from Colorado roots. For the true cowboy and the one living in LA.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.4);padding:4px 12px;">Founder</span>
+          <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.4);padding:4px 12px;">Brand Identity</span>
+          <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.4);padding:4px 12px;">Apparel</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: 7-Eleven (4) + BABE Wine (4) + DTM (4) -->
+    <div class="project-card reveal" data-modal="711-breezy" style="grid-column:span 4;height:420px;position:relative;overflow:hidden;cursor:pointer;">
+      <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/711-BREEZY-TW-FINAL-5_1_ivyz3h.jpg" alt="7-Eleven x Breezy Golf" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.6s ease;">
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(13,17,23,0.96) 0%,rgba(13,17,23,0.2) 55%,rgba(13,17,23,0.05) 100%);"></div>
+      <div style="position:absolute;top:20px;right:20px;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:#f0ebe2;background:rgba(232,82,10,0.9);padding:5px 12px;">View Case Study →</div>
+      <div style="position:absolute;inset:0;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;">
+        <div style="font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:#e8520a;margin-bottom:10px;">Breezy Golf · 7-Eleven · Bob Does Sports</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:clamp(18px,1.8vw,26px);color:#f0ebe2;line-height:1.2;margin-bottom:10px;">7-Eleven × Breezy Golf</h3>
+        <p style="font-size:12px;color:rgba(240,235,226,0.6);line-height:1.6;margin-bottom:14px;">A collab collection that made perfect sense and somehow nobody had done it yet. Golf. Snacks. A Big Gulp on the back nine.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.4);padding:4px 12px;">Full Collection</span>
+          <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.4);padding:4px 12px;">Apparel Design</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal" data-modal="babe-wine" style="grid-column:span 8;height:420px;position:relative;overflow:hidden;cursor:pointer;">
+      <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/64c69d348516d8d5e17989f6_Babe_square_Header-p-2000_jzjybt.jpg" alt="BABE Wine NFL" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.6s ease;">
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(13,17,23,0.96) 0%,rgba(13,17,23,0.2) 55%,rgba(13,17,23,0.05) 100%);"></div>
+      <div style="position:absolute;top:20px;right:20px;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:#f0ebe2;background:rgba(232,82,10,0.9);padding:5px 12px;">View Case Study →</div>
+      <div style="position:absolute;inset:0;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;">
+        <div style="font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:#e8520a;margin-bottom:10px;">BABE Wine · NFL · draftLine</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:clamp(18px,1.8vw,26px);color:#f0ebe2;line-height:1.2;margin-bottom:10px;">BABE Wine × Breezy<br><em style="color:#4a8c50;">Fore All</em></h3>
+        <p style="font-size:12px;color:rgba(240,235,226,0.6);line-height:1.6;margin-bottom:14px;">Official Canned Wine of the NFL. Unnecessary inventions. A Webby finalist campaign that earned tailgate fans who had never thought about wine.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.4);padding:4px 12px;">Webby Finalist</span>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Row 3: BL Throwback (6) + BL Seltzer (6) -->
+    <div class="project-card reveal" data-modal="budlight-throwback" style="grid-column:span 6;height:420px;position:relative;overflow:hidden;cursor:pointer;">
+      <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/64cc385e2362b6dd871edf67_Throwback_thumbnail_1_xrwugk.jpg" alt="Bud Light NFL Throwback" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.6s ease;">
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(13,17,23,0.96) 0%,rgba(13,17,23,0.2) 55%,rgba(13,17,23,0.05) 100%);"></div>
+      <div style="position:absolute;top:20px;right:20px;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:#f0ebe2;background:rgba(232,82,10,0.9);padding:5px 12px;">View Case Study →</div>
+      <div style="position:absolute;inset:0;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;">
+        <div style="font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:#e8520a;margin-bottom:10px;">Bud Light · NFL · Mitchell &amp; Ness · draftLine</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:clamp(18px,2vw,30px);color:#f0ebe2;line-height:1.15;margin-bottom:10px;">Bud Light NFL<br><em style="color:#4a8c50;">Throwback Cans</em></h3>
+        <p style="font-size:12px;color:rgba(240,235,226,0.6);line-height:1.6;max-width:480px;margin-bottom:14px;">The NFL brought back throwback uniforms. We brought back the can. Mitchell &amp; Ness, Fanatics, a national rollout built on nostalgia that actually earned it.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.4);padding:4px 12px;">NFL Partnership</span>
+          <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.4);padding:4px 12px;">National Campaign</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal" data-modal="budlight-seltzer" style="grid-column:span 6;height:420px;position:relative;overflow:hidden;cursor:pointer;">
+      <img src="https://cdn.prod.website-files.com/64b98bcd51c16c2c0baee246/64bf5c13bb1d30d77494b2ae_BLS_ClearCan_Launch_16x9.jpg" alt="Bud Light Seltzer Lollapalooza" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.6s ease;">
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(13,17,23,0.96) 0%,rgba(13,17,23,0.2) 55%,rgba(13,17,23,0.05) 100%);"></div>
+      <div style="position:absolute;top:20px;right:20px;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:#f0ebe2;background:rgba(232,82,10,0.9);padding:5px 12px;">View Case Study →</div>
+      <div style="position:absolute;inset:0;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;">
+        <div style="font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:#e8520a;margin-bottom:10px;">Bud Light Seltzer · Lollapalooza · Charlotte Sands</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:clamp(18px,2vw,30px);color:#f0ebe2;line-height:1.15;margin-bottom:10px;">Bud Light Seltzer<br><em style="color:#4a8c50;">Lollapalooza</em></h3>
+        <p style="font-size:12px;color:rgba(240,235,226,0.6);line-height:1.6;max-width:480px;margin-bottom:14px;">54% of consumers thought it had beer in it. Instead of a disclaimer, we made everything disappear.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.4);padding:4px 12px;">Art Direction</span>
+          <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.4);padding:4px 12px;">Lifestyle Shoot</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 4: CACTI (4) + Easy Carry (6) + Bouncers (4) + NHL (4) -->
+    <div class="project-card reveal" data-modal="cacti-launch" style="grid-column:span 4;height:420px;position:relative;overflow:hidden;cursor:pointer;">
+      <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/imgi_6_64c5ce252cff33c4e4fb7b4d_CACTI_1_exasmo.jpg" alt="CACTI Brand Launch" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s ease;">
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(13,17,23,0.96) 0%,rgba(13,17,23,0.2) 55%,rgba(13,17,23,0.05) 100%);"></div>
+      <div style="position:absolute;top:20px;right:20px;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:#f0ebe2;background:rgba(232,82,10,0.9);padding:5px 12px;">View Case Study →</div>
+      <div style="position:absolute;inset:0;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;">
+        <div style="font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:#e8520a;margin-bottom:10px;">CACTI · Anheuser-Busch · Travis Scott</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:clamp(18px,1.8vw,26px);color:#f0ebe2;line-height:1.2;margin-bottom:10px;">CACTI<br><em style="color:#4a8c50;">Brand Launch</em></h3>
+        <p style="font-size:12px;color:rgba(240,235,226,0.6);line-height:1.6;margin-bottom:14px;">12.2M views in 24 hours. One unreleased track. One drop of condensation on a can. Worlds built inside it.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.4);padding:4px 12px;">12.2M Views</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal" data-modal="bl-easycarry" style="grid-column:span 4;height:420px;position:relative;overflow:hidden;cursor:pointer;">
+      <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/64c6d9785ce5ba3435bebcbd_ECC_header_dgphsb.jpg" alt="Bud Light Easy Carry Contest" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;">
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(13,17,23,0.96) 0%,rgba(13,17,23,0.2) 55%,rgba(13,17,23,0.05) 100%);"></div>
+      <div style="position:absolute;top:20px;right:20px;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:#f0ebe2;background:rgba(232,82,10,0.9);padding:5px 12px;">View Case Study →</div>
+      <div style="position:absolute;inset:0;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;">
+        <div style="font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:#e8520a;margin-bottom:10px;">Bud Light · draftLine · Social Campaign</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:clamp(18px,2vw,30px);color:#f0ebe2;line-height:1.15;margin-bottom:10px;">#EasyCarryContest<br><em style="color:#4a8c50;">6.2M impressions. 72 hours.</em></h3>
+        <p style="font-size:12px;color:rgba(240,235,226,0.6);line-height:1.6;max-width:480px;margin-bottom:14px;">A TV spot turned social movement. Jordan Knapp at MSG. Druski. Pat McAfee. 400 fan submissions. One very good carry.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.4);padding:4px 12px;">6.2M Impressions</span>
+          <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.4);padding:4px 12px;">Final Four</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal" data-modal="atlanta-bouncers" style="grid-column:span 2;height:420px;position:relative;overflow:hidden;cursor:pointer;">
+      <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/imgi_2_64c7ecf624f4f4b468e9b1c4_Bouncers_horizontalheader_1_rvf64s.jpg" alt="Atlanta Bouncers" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;">
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(13,17,23,0.96) 0%,rgba(13,17,23,0.2) 55%,rgba(13,17,23,0.05) 100%);"></div>
+      <div style="position:absolute;top:20px;right:20px;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:#f0ebe2;background:rgba(232,82,10,0.9);padding:5px 12px;">View →</div>
+      <div style="position:absolute;inset:0;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;">
+        <div style="font-size:8px;letter-spacing:0.2em;text-transform:uppercase;color:#e8520a;margin-bottom:8px;">MLP · A-B</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:clamp(14px,1.4vw,20px);color:#f0ebe2;line-height:1.2;margin-bottom:8px;">Atlanta Bouncers</h3>
+        <p style="font-size:11px;color:rgba(240,235,226,0.55);line-height:1.5;">Identity from scratch. Georgia Peach. Barley Gold.</p>
+      </div>
+    </div>
+
+    <div class="project-card reveal" data-modal="nhl-reverse-retro" style="grid-column:span 2;height:420px;position:relative;overflow:hidden;cursor:pointer;">
+      <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/64c5e95b54d6bc13eb11e706_RR_1_s5ea93.jpg" alt="NHL Reverse Retro" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.6s ease;">
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(13,17,23,0.96) 0%,rgba(13,17,23,0.2) 55%,rgba(13,17,23,0.05) 100%);"></div>
+      <div style="position:absolute;top:20px;right:20px;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:#f0ebe2;background:rgba(232,82,10,0.9);padding:5px 12px;">View →</div>
+      <div style="position:absolute;inset:0;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;">
+        <div style="font-size:8px;letter-spacing:0.2em;text-transform:uppercase;color:#e8520a;margin-bottom:8px;">NHL · Adidas</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:clamp(14px,1.4vw,20px);color:#f0ebe2;line-height:1.2;margin-bottom:8px;">NHL Reverse Retro</h3>
+        <p style="font-size:11px;color:rgba(240,235,226,0.55);line-height:1.5;">Back to '98. Lead Designer.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp-section" id="experience">
+  <div class="exp-grid">
+    <div class="exp-intro">
+      <h2 style="font-family:'Playfair Display',serif;">Ten years.<br><em style="font-style:italic;color:#4a8c50;">One through-line.</em></h2>
+      <p>From the ice in Nashville to beer in New York to golf in Los Angeles. Every stop added a different lens. The through-line has always been the same: make things people actually care about.</p>
+    </div>
+    <div class="exp-list">
+      <div class="exp-item">
+        <div>
+          <div class="exp-role">Creative Director</div>
+          <div class="exp-company">Breezy Golf &middot; Doing Things Media</div>
+          <div class="exp-desc">Sole creative for Breezy Golf. Full brand direction, apparel design, campaign strategy, and partnership creative including 7-Eleven, BABE Wine, and the WM Phoenix Open. Built the visual identity of one of golf's fastest-growing brands.</div>
+        </div>
+        <div class="exp-date">2023 &ndash; Present<br><span style="color:#4a8c50;">Los Angeles, CA</span></div>
+      </div>
+      <div class="exp-item">
+        <div>
+          <div class="exp-role">Founder &amp; Creative Director</div>
+          <div class="exp-company">Cowboy Ski Club</div>
+          <div class="exp-desc">Built the brand from the ground up. Identity, apparel, community, and content. A western mountain lifestyle brand that lives at the intersection of ski culture and cowboy energy.</div>
+        </div>
+        <div class="exp-date">2024 &ndash; Present<br><span style="color:#4a8c50;">Los Angeles, CA</span></div>
+      </div>
+      <div class="exp-item">
+        <div>
+          <div class="exp-role">Art Director</div>
+          <div class="exp-company">Doing Things Media</div>
+          <div class="exp-desc">Creative lead across a portfolio of social brands reaching over 200M combined followers. Directed brand partnership content, meme strategy, and campaign execution for major consumer brands.</div>
+        </div>
+        <div class="exp-date">2022 &ndash; 2023<br><span style="color:#4a8c50;">Los Angeles, CA</span></div>
+      </div>
+      <div class="exp-item">
+        <div>
+          <div class="exp-role">Art Director</div>
+          <div class="exp-company">Bud Light &middot; Anheuser-Busch (draftLine)</div>
+          <div class="exp-desc">Art directed campaigns for one of the world's largest beer brands. CACTI launch film (12.2M views), Bud Light Seltzer Lollapalooza, BABE Wine NFL partnership, NFL Throwback Cans, Easy Carry Contest (6.2M impressions).</div>
+        </div>
+        <div class="exp-date">2020 &ndash; 2022<br><span style="color:#4a8c50;">New York, NY</span></div>
+      </div>
+      <div class="exp-item">
+        <div>
+          <div class="exp-role">Designer</div>
+          <div class="exp-company">Nashville Predators &middot; NHL</div>
+          <div class="exp-desc">In-house designer for the Nashville Predators. Lead designer on the NHL Reverse Retro jersey program in collaboration with Adidas. Game day graphics, brand collateral, and fan experience design.</div>
+        </div>
+        <div class="exp-date">2018 &ndash; 2020<br><span style="color:#4a8c50;">Nashville, TN</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-grid">
+    <div class="contact-left">
+      <h2 class="section-title" style="font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,7vw,100px);line-height:0.92;letter-spacing:0.02em;margin-bottom:32px;">Let's<br><em style="font-family:'Playfair Display',serif;font-style:italic;color:#4a8c50;">build<br>something.</em></h2>
+      <div class="contact-info">
+        <div class="contact-info-row">
+          <div class="contact-info-item">
+            <div class="label">Location</div>
+            <div class="value">LA, CA</div>
+          </div>
+          <div class="contact-info-item">
+            <div class="label">Open to</div>
+            <div class="value">CD · AD · Consulting · Full-Time</div>
+          </div>
+        </div>
+        <div class="contact-info-row">
+          <div class="contact-info-item">
+            <div class="label">Originally from</div>
+            <div class="value">Denver, CO</div>
+          </div>
+          <div class="contact-info-item">
+            <div class="label">Email</div>
+            <div class="value">paul.green008@gmail.com</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-social">
+        <a href="https://linkedin.com/in/pg13creative/" target="_blank">LinkedIn ↗</a>
+        <a href="https://instagram.com/cowboyskiclub" target="_blank">Instagram ↗</a>
+      </div>
+    </div>
+    <div>
+      <div class="form-field"><label>Name</label><input type="text" id="formName" placeholder="Your name"></div>
+      <div class="form-field"><label>Email</label><input type="email" id="formEmail" placeholder="your@email.com"></div>
+      <div class="form-field"><label>Company</label><input type="text" id="formCompany" placeholder="Where you're at"></div>
+      <div class="form-field"><label>Message</label><textarea id="formMessage" placeholder="What are you working on?"></textarea></div>
+      <button class="submit-btn" onclick="submitForm()">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="left">© 2025 Paul Green · Creative Director</div>
+  <div class="right">Denver Roots · LA Lens</div>
+</footer>
+
+<!-- MODAL SHELL -->
+<div id="projModal">
+  <button class="modal-close" onclick="closeModal()">Close ×</button>
+  <div class="modal-inner" id="projModalInner"></div>
+</div>
+
+<!-- HIDDEN MODAL CONTENT -->
+
+<div id="modal-wmpo-breezy" style="display:none;">
+  <div style="font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:#e8520a;display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+    <span style="display:inline-block;width:24px;height:1px;background:#e8520a;flex-shrink:0;"></span>
+    Breezy Golf &nbsp;&middot;&nbsp; WM Phoenix Open &nbsp;&middot;&nbsp; TPC Scottsdale
+  </div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:clamp(32px,4.5vw,58px);line-height:1.1;color:#f0ebe2;margin-bottom:16px;">
+    Tournament week.<br><em style="font-style:italic;color:#4a8c50;">Dressed for the fairway.</em>
+  </h2>
+  <p style="font-size:15px;font-weight:300;line-height:1.75;color:rgba(240,235,226,0.5);margin-bottom:48px;max-width:720px;">Full apparel collection and lifestyle campaign shot on-site at TPC Scottsdale during WM Phoenix Open week. Golf's loudest tournament deserved its loudest fits.</p>
+
+  <!-- Hero -->
+  <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/breezy_golf_x_wmpo_lifestyle_collection-20_tjqinx.jpg" alt="WMPO Breezy header" style="width:100%;max-height:520px;object-fit:cover;object-position:center top;display:block;margin-bottom:3px;">
+
+  <!-- Row 2: 2-up lifestyle -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:3px;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/breezy_golf_x_wmpo_lifestyle_collection-01_fc2cru.jpg" alt="WMPO lifestyle 1" style="width:100%;aspect-ratio:3/2;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/breezy_golf_x_wmpo_lifestyle_collection-03_vpssaf.jpg" alt="WMPO lifestyle 2" style="width:100%;aspect-ratio:3/2;object-fit:cover;display:block;">
+  </div>
+
+  <!-- Row 3: 2-up lifestyle -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:3px;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/breezy_golf_x_wmpo_lifestyle_collection-28_1_ytvq7a.jpg" alt="WMPO lifestyle 3" style="width:100%;aspect-ratio:3/2;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/breezy_golf_x_wmpo_lifestyle_collection-42_xij0ts.jpg" alt="WMPO lifestyle 4" style="width:100%;aspect-ratio:3/2;object-fit:cover;display:block;">
+  </div>
+
+  <!-- Row 4: 3-up on-course -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-bottom:3px;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/Doing_Things_r1_770A9291_1_bfk7kq.jpg" alt="On course 1" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/Doing_Things_r1_770A9377_grnarb.jpg" alt="On course 2" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/Doing_Things_r1_770A1143_wsjcrf.jpg" alt="On course 3" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+  </div>
+
+  <!-- Row 5: 3-up more lifestyle -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-bottom:3px;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/Doing_Things_r1_770A1168_srbzk9.jpg" alt="Lifestyle 5" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/Doing_Things_r1_ATX22767_v3q1sn.jpg" alt="Lifestyle 6" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/DoingThings_r1_2999_p7wj7r.jpg" alt="Lifestyle 7" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+  </div>
+
+  <!-- Row 6: 3-up final -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-bottom:3px;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/DoingThings_r1_3016_fwy8ur.jpg" alt="Lifestyle 8" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/DoingThings_r1_3039_g9ubhc.jpg" alt="Lifestyle 9" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/AJ_00119_pkqxga.jpg" alt="Apparel detail 1" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+  </div>
+
+  <!-- Row 7: 4-up apparel details -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:3px;margin-bottom:3px;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/AJ_00455_dlphco.jpg" alt="Apparel detail 2" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/AJ_00530_eflzg0.jpg" alt="Apparel detail 3" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/AJ_00719_fx7bws.jpg" alt="Apparel detail 4" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+    <div style="background:#0a0a0a;"></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:64px;padding-top:64px;border-top:1px solid rgba(240,235,226,0.08);">
+    <div>
+      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:#e8520a;margin-bottom:16px;">The Ask</div>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);">WM Phoenix Open is the loudest, most chaotic week in professional golf. The 16th hole alone draws 20,000+ people a day. Breezy Golf needed apparel that could compete with that energy and a campaign that looked like it belonged in the middle of it.</p>
+    </div>
+    <div>
+      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:#e8520a;margin-bottom:16px;">The Work</div>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);margin-bottom:14px;">Designed the full tournament-week collection and art directed the lifestyle shoot on-site at TPC Scottsdale. The campaign ran across Breezy Golf and Doing Things Media's network, putting the product in front of the exact audience that was already at the tournament.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;">
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Apparel Design</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Art Direction</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Lifestyle Shoot</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">TPC Scottsdale</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Doing Things Media</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div id="modal-budlight-throwback" style="display:none;">
+  <div style="font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:#e8520a;display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+  </div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:clamp(32px,4.5vw,58px);line-height:1.1;color:#f0ebe2;margin-bottom:16px;">
+    The NFL brought back<br>throwback uniforms.<br><em style="font-style:italic;color:#4a8c50;">We brought back the can.</em>
+  </h2>
+  <p style="font-size:15px;font-weight:300;line-height:1.75;color:rgba(240,235,226,0.5);margin-bottom:48px;max-width:720px;">Mitchell &amp; Ness. Fanatics. A national rollout built on nostalgia that actually earned it.</p>
+  <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/64cc385e2362b6dd871edf67_Throwback_thumbnail_1_xrwugk.jpg" alt="Throwback Cans header" style="width:100%;max-height:480px;object-fit:cover;object-position:center;display:block;margin-bottom:3px;">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:3px;">
+    <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/imgi_3_64cc40f46b0486595a449532_Throwback_giants_steelers_xxqvud.jpg" alt="Giants & Steelers cans" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/imgi_4_64cc40f4c858bb4e1a5220ff_Throwback_broncos_vc1hbe.jpg" alt="Broncos can" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;">
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;">
+    <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/imgi_5_64cc40f4633c59243cb482b4_Throwback_eagles_ivvbiq.jpg" alt="Eagles can" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/imgi_6_64cc40f4788051c0ed076696_Throwback_jets_mrfhr4.jpg" alt="Jets can" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;">
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:64px;padding-top:64px;border-top:1px solid rgba(240,235,226,0.08);">
+    <div>
+      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:#e8520a;margin-bottom:16px;">The Ask</div>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);">The NFL was bringing back throwback uniforms across the league. Bud Light, as the official beer sponsor, needed a campaign that felt like it belonged in the same conversation as the uniforms themselves, not just an ad that ran alongside them.</p>
+    </div>
+    <div>
+      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:#e8520a;margin-bottom:16px;">The Result</div>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);margin-bottom:14px;">We designed team-specific throwback cans and built a national rollout through Mitchell &amp; Ness and Fanatics, putting the product directly inside the nostalgia moment rather than observing it from the outside.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;">
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">NFL Partnership</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Mitchell &amp; Ness</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Fanatics</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Throwback Cans</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">National Campaign</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">draftLine</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-budlight-seltzer" style="display:none;">
+  <div style="font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:#e8520a;display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+    <span style="display:inline-block;width:24px;height:1px;background:#e8520a;flex-shrink:0;"></span>
+    Bud Light Seltzer &nbsp;&middot;&nbsp; Lollapalooza &nbsp;&middot;&nbsp; Charlotte Sands &nbsp;&middot;&nbsp; draftLine
+  </div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:clamp(32px,4.5vw,58px);line-height:1.1;color:#f0ebe2;margin-bottom:16px;">
+    54% thought it had beer in it.<br><em style="font-style:italic;color:#4a8c50;">We made everything disappear.</em>
+  </h2>
+  <p style="font-size:15px;font-weight:300;line-height:1.75;color:rgba(240,235,226,0.5);margin-bottom:48px;max-width:720px;">The concept didn't explain the product. It let the product explain itself.</p>
+  <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/imgi_47_64c7d37d942a53056c196d1f_BLS_2-p-2000_fnqsp0.jpg" alt="BLS hero" style="width:100%;max-height:480px;object-fit:cover;object-position:center top;display:block;margin-bottom:3px;">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:3px;">
+    <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/imgi_13_64c7d37d5cc23bad087e2466_BLS_1-p-1600_ru3ff9.jpg" alt="BLS 1" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/imgi_7_64c7d37d942a53056c196d1f_BLS_2_n4etdp.jpg" alt="BLS 2" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;">
+    <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/imgi_35_64c7d37de3df5e1030520d74_BLS_6-p-2000_froqho.jpg" alt="BLS 3" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/imgi_8_64c7d5ddc2c92e4bb3d93cf8_BLS_7_hqda4t.jpg" alt="BLS 4" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:64px;padding-top:64px;border-top:1px solid rgba(240,235,226,0.08);">
+    <div>
+      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:#e8520a;margin-bottom:16px;">The Ask</div>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);">Bud Light Seltzer had a perception problem: consumers didn't fully understand what it was. The brand needed to be present at Lollapalooza in a way that clarified the product while living inside the music festival world authentically.</p>
+    </div>
+    <div>
+      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:#e8520a;margin-bottom:16px;">The Result</div>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);margin-bottom:14px;">Instead of a correction campaign, we built a visual world around disappearance. With Charlotte Sands as the artist partner, the shoot leaned into festival energy and seltzer's lightness. We partnered with a local Chicago vinyl record company to press clear vinyl — festival goers could add their favorite track from select artists on the Lolla lineup that year. The social contest gave fans a way to participate.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;">
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Lollapalooza</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Charlotte Sands</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Clear Vinyl Partnership</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Social Contest</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Art Direction</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Lifestyle Shoot</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">draftLine</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-babe-wine" style="display:none;">
+  <div style="font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:#e8520a;display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+    <span style="display:inline-block;width:24px;height:1px;background:#e8520a;flex-shrink:0;"></span>
+    BABE Wine &nbsp;&middot;&nbsp; NFL Official Partner &nbsp;&middot;&nbsp; draftLine
+  </div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:clamp(32px,4.5vw,58px);line-height:1.1;color:#f0ebe2;margin-bottom:16px;">
+    Official Canned Wine<br>of the NFL.<br><em style="font-style:italic;color:#4a8c50;">Earn the tailgate.</em>
+  </h2>
+  <p style="font-size:15px;font-weight:300;line-height:1.75;color:rgba(240,235,226,0.5);margin-bottom:48px;max-width:720px;">The brief was to earn football fans who had never thought about wine at a tailgate. The inventions did not solve real problems. That was the point.</p>
+  <a href="https://www.youtube.com/watch?v=rRQqQn6GvcQ" target="_blank" rel="noopener" style="display:block;position:relative;width:100%;padding-bottom:56.25%;margin-bottom:3px;background:#000;text-decoration:none;overflow:hidden;">
+    <img src="https://img.youtube.com/vi/rRQqQn6GvcQ/maxresdefault.jpg" alt="BABE Wine NFL — Unnecessary Inventions" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity 0.3s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;">
+      <div style="width:72px;height:72px;background:rgba(255,0,0,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(0,0,0,0.5);">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+      <div style="font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:#fff;background:rgba(13,17,23,0.75);padding:6px 18px;">Watch on YouTube ↗</div>
+    </div>
+  </a>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:3px;">
+    <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/64c69d414898da1574785754_Babe_1_qo1p1l.jpg" alt="BABE Wine 1" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/64c69d40a946980a44fb98d9_Babe_2_rnbq8n.jpg" alt="BABE Wine 2" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:3px;">
+    <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/64c69d3faf370f71cd9c64f8_Babe_3_payc8o.jpg" alt="BABE Wine 3" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/64c69d3f1257dfdf4bf3a24b_Babe_4_d3gtuv.jpg" alt="BABE Wine 4" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;">
+    <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/imgi_10_64c6a853339c9f8e98074806_Bbe_W4AF_Giphy_FoamFinger_isojiw.gif" alt="BABE Foam Finger GIF" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/imgi_12_64c6a8524253687c942dc4a8_Bbe_W4AF_Giphy_Snacks_r76uij.gif" alt="BABE Snacks GIF" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/imgi_9_64c6a853c687ba041ef38075_Bbe_W4AF_Giphy_3D-Spin_jvreqj.gif" alt="BABE 3D Spin GIF" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:64px;padding-top:64px;border-top:1px solid rgba(240,235,226,0.08);">
+    <div>
+      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:#e8520a;margin-bottom:16px;">The Ask</div>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);">BABE Wine became the Official Canned Wine of the NFL. The brief: earn football fans who had never thought about wine at a tailgate. The product had the credential. The campaign needed to make the culture feel earned too.</p>
+    </div>
+    <div>
+      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:#e8520a;margin-bottom:16px;">The Result</div>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);margin-bottom:14px;">We built a series of Unnecessary Inventions designed to solve fake tailgate problems with BABE Wine as the hero. Webby Finalist 2022. Featured in Adweek. The meme content through Doing Things Media's network spread the campaign further than a media buy ever would have.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;">
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Webby Finalist 2022</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Adweek Feature</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Unnecessary Inventions</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">NFL Official Partner</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Influencer Campaign</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">draftLine</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-cacti-launch" style="display:none;">
+  <div style="font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:#e8520a;display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+    <span style="display:inline-block;width:24px;height:1px;background:#e8520a;flex-shrink:0;"></span>
+    CACTI &nbsp;&middot;&nbsp; Anheuser-Busch &nbsp;&middot;&nbsp; Travis Scott &nbsp;&middot;&nbsp; draftLine
+  </div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:clamp(32px,4.5vw,58px);line-height:1.1;color:#f0ebe2;margin-bottom:16px;">
+    Inside the drop.<br><em style="font-style:italic;color:#4a8c50;">12.2 million people watched.</em>
+  </h2>
+  <p style="font-size:15px;font-weight:300;line-height:1.75;color:rgba(240,235,226,0.5);margin-bottom:48px;max-width:720px;">A 30-second launch film for a brand that had never existed before. Art directed alongside Travis Scott during the NBA Eastern Conference Finals. One unreleased track. One drop of condensation on a can. Worlds built inside it.</p>
+  <a href="https://youtu.be/Ncn9N68cV7o" target="_blank" rel="noopener"
+     style="display:block;position:relative;width:100%;padding-bottom:56.25%;margin-bottom:3px;background:#0a0a0a;text-decoration:none;overflow:hidden;border:1px solid rgba(240,235,226,0.08);">
+    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;">
+      <div style="width:80px;height:80px;background:rgba(255,0,0,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 40px rgba(255,0,0,0.4);">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.12em;color:#f0ebe2;margin-bottom:6px;">CACTI Brand Launch Film</div>
+        <div style="font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(240,235,226,0.4);">Watch on YouTube ↗ · Unlisted</div>
+      </div>
+    </div>
+  </a>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;">
+    <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/64c5ce252cff33c4e4fb7b4d_CACTI_1-p-2000_g1ubjf.jpg" alt="CACTI launch" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/imgi_4_64c5ce344e8053b43313a29d_CACTI_4_prrfq7.jpg" alt="CACTI agave" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:3px;">
+    <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/imgi_5_64c5ce34189a83a830116a75_CACTI_5_yzcjjz.jpg" alt="CACTI can" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/imgi_3_64c5ce3453d1d170dac09475_CACTI_3_pvp5fr.jpg" alt="CACTI condensation" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:64px;padding-top:64px;border-top:1px solid rgba(240,235,226,0.08);">
+    <div>
+      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:#e8520a;margin-bottom:16px;">The Ask</div>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);">Anheuser-Busch was launching CACTI, a new agave-spiked seltzer, in partnership with Travis Scott. The launch film needed to feel like a cultural moment, not a product ad. Travis was at the peak of his cultural influence, and the NBA Eastern Conference Finals provided the platform.</p>
+    </div>
+    <div>
+      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:#e8520a;margin-bottom:16px;">The Result</div>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);margin-bottom:14px;">12.2 million social views in the first 24 hours. Treated like a music video and a brand launch simultaneously. The film used Travis's unreleased track and built an entire visual world inside a single drop of condensation on the can.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;">
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">12.2M Views / 24hrs</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">NBA Eastern Conference Finals</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Travis Scott</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Unreleased Track</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Brand Launch Film</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">draftLine</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-711-breezy" style="display:none;">
+  <div style="font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:#e8520a;display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+    <span style="display:inline-block;width:24px;height:1px;background:#e8520a;flex-shrink:0;"></span>
+    Breezy Golf &nbsp;&middot;&nbsp; 7-Eleven &nbsp;&middot;&nbsp; Bob Does Sports &nbsp;&middot;&nbsp; Full Collection
+  </div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:clamp(32px,4.5vw,58px);line-height:1.1;color:#f0ebe2;margin-bottom:16px;">
+    Gimme &amp; Gulp.<br><em style="font-style:italic;color:#4a8c50;">Golf meets the corner store.</em>
+  </h2>
+  <p style="font-size:15px;font-weight:300;line-height:1.75;color:rgba(240,235,226,0.5);margin-bottom:48px;max-width:720px;">7-Eleven had been quietly building a merch presence. Breezy Golf had an audience that talks about food almost as much as golf. Bob Does Sports was already living at that intersection. The collab was so obvious it was almost overdue.</p>
+
+  <!-- VIDEOS SIDE BY SIDE -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:3px;">
+    <div>
+      <div style="font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(240,235,226,0.35);margin-bottom:10px;">Teaser</div>
+      <div style="position:relative;padding-bottom:177.78%;background:#111;overflow:hidden;">
+        <iframe src="https://www.tiktok.com/embed/v2/7532921444372647182" style="position:absolute;inset:0;width:100%;height:100%;border:none;" allow="fullscreen" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(240,235,226,0.35);margin-bottom:10px;">Launch</div>
+      <div style="position:relative;padding-bottom:177.78%;background:#111;overflow:hidden;">
+        <iframe src="https://www.tiktok.com/embed/v2/7535149617399319822" style="position:absolute;inset:0;width:100%;height:100%;border:none;" allow="fullscreen" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLLECTION IMAGES -->
+  <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/711-BREEZY-TW-FINAL-5_1_ivyz3h.jpg" alt="7-Eleven x Breezy Golf collection" style="width:100%;max-height:520px;object-fit:cover;object-position:center top;display:block;margin-bottom:3px;">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:3px;">
+    <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/711-BREEZY-TW-FINAL-22_1_ktuf37.jpg" alt="7-Eleven Breezy collab" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/711-BREEZY-TW-FINAL-2_r3lqsv.jpg" alt="7-Eleven Breezy collab 2" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;">
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;">
+    <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/Doing_Things_r1_doingthings21071_ajztcb.jpg" alt="Bob Does Sports" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/Doing_Things_r1_03E_0708_mcjhlo.jpg" alt="On-course shot" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dynxyjwb3/image/upload/Doing_Things_r1_03E_0706_otahrz.jpg" alt="Campaign lifestyle" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:64px;padding-top:64px;border-top:1px solid rgba(240,235,226,0.08);">
+    <div>
+      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:#e8520a;margin-bottom:16px;">The Ask</div>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);margin-bottom:14px;">7-Eleven had been expanding their 7Collection merch platform into the golf space. Breezy Golf needed a collab partner that lived at the exact intersection of their audience: guys who take their golf semi-seriously and their snacks very seriously. Bob Does Sports was already there.</p>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);">The brief was to design a full collection that felt like a genuine collaboration, not a logo swap. Every piece needed to earn its place in both brand worlds simultaneously.</p>
+    </div>
+    <div>
+      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:#e8520a;margin-bottom:16px;">The Design</div>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);margin-bottom:14px;">The color palette pulled directly from 7-Eleven's brand DNA: the red, orange, and green stripes anyone who's ever walked past a Slurpee machine can identify instantly. The polo mirrored those exact stripes as chest bands. The "Gimme &amp; Gulp" cap combined golf's most recognizable call with 7-Eleven's most iconic product in three words.</p>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);margin-bottom:14px;">The all-over print polo hid 7-Eleven snacks and golf gear throughout the pattern: Big Gulps, hot dogs, clubs, tees. A joke that rewards people who look twice. The "7 Holes, Eleven Snacks, Yeah...we played 18" tee captured the exact energy of the Bob Does Sports audience and became the campaign's most shareable piece.</p>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);">The co-branded headcovers brought both logos together as a single designed object. Every accessory, every detail, every graphic built to live in both worlds at once.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;">
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Full Collection Design</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Apparel &amp; Accessories</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">7-Eleven</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Bob Does Sports</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Breezy Golf</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">All-Over Print</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Headcover Design</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-bl-easycarry" style="display:none;">
+  <div style="font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:#e8520a;display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+    <span style="display:inline-block;width:24px;height:1px;background:#e8520a;flex-shrink:0;"></span>
+    Bud Light &nbsp;&middot;&nbsp; draftLine &nbsp;&middot;&nbsp; Social Campaign &nbsp;&middot;&nbsp; NCAA
+  </div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:clamp(32px,4.5vw,58px);line-height:1.1;color:#f0ebe2;margin-bottom:16px;">
+    #EasyCarryContest.<br><em style="font-style:italic;color:#4a8c50;">6.2 million impressions.<br>72 hours.</em>
+  </h2>
+  <p style="font-size:15px;font-weight:300;line-height:1.75;color:rgba(240,235,226,0.5);margin-bottom:48px;max-width:720px;">A TV spot became a social movement. A character carrying pints became the internet's favorite new thing. We built the infrastructure around it.</p>
+  <!-- VIDEOS SIDE BY SIDE -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:3px;">
+    <div>
+      <div style="font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(240,235,226,0.35);margin-bottom:10px;">The Spot</div>
+      <div style="position:relative;padding-bottom:56.25%;background:#000;overflow:hidden;">
+        <iframe style="position:absolute;inset:0;width:100%;height:100%;border:none;" src="https://player.vimeo.com/video/849971570?title=0&byline=0&portrait=0" title="Bud Light Easy Carry Contest" allow="autoplay;fullscreen;picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <a href="https://vimeo.com/849971570" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(240,235,226,0.4);text-decoration:none;">Watch on Vimeo ↗</a>
+    </div>
+    <div>
+      <div style="font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(240,235,226,0.35);margin-bottom:10px;">Pat McAfee Show</div>
+      <a href="https://youtu.be/e-xxkNNAnGY" target="_blank" rel="noopener" style="display:block;text-decoration:none;position:relative;padding-bottom:56.25%;background:#111;overflow:hidden;">
+        <img src="https://img.youtube.com/vi/e-xxkNNAnGY/maxresdefault.jpg" alt="Pat McAfee Show - Easy Carry Contest" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" onerror="this.src='https://img.youtube.com/vi/e-xxkNNAnGY/hqdefault.jpg'">
+        <div style="position:absolute;inset:0;background:rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;">
+          <div style="width:64px;height:64px;background:rgba(232,82,10,0.92);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+            <div style="width:0;height:0;border-style:solid;border-width:12px 0 12px 22px;border-color:transparent transparent transparent #f0ebe2;margin-left:5px;"></div>
+          </div>
+        </div>
+        <div style="position:absolute;bottom:14px;left:16px;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:#f0ebe2;">Watch on YouTube ↗</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 4 PHOTOS WITH LABELS -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:3px;margin-bottom:3px;">
+    <div style="position:relative;">
+      <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/64c70b5f9a53dc99906666d3_Stunt_opamhp.jpg" alt="Viral Stunt MSG" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:12px 16px;background:linear-gradient(to top,rgba(13,17,23,0.9),transparent);font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:#e8520a;">Viral Stunt · MSG</div>
+    </div>
+    <div style="position:relative;">
+      <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/64c6fa0b98cf03b54d797430_PaidInfluencer_oqi3qy.jpg" alt="Paid Influencer" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:12px 16px;background:linear-gradient(to top,rgba(13,17,23,0.9),transparent);font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:#e8520a;">Paid Influencer</div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:3px;">
+    <div style="position:relative;">
+      <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/64c6f87bb5d3e5b85d79f4b7_Memes_ri3bfj.jpg" alt="Social Memes" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:12px 16px;background:linear-gradient(to top,rgba(13,17,23,0.9),transparent);font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:#e8520a;">Social Memes</div>
+    </div>
+    <div style="position:relative;">
+      <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/64c70d025ce5ba3435e39af0_Fan_vphhk2.jpg" alt="Fan Submissions" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:12px 16px;background:linear-gradient(to top,rgba(13,17,23,0.9),transparent);font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:#e8520a;">Fan Submissions</div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:64px;padding-top:64px;border-top:1px solid rgba(240,235,226,0.08);">
+    <div>
+      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:#e8520a;margin-bottom:16px;">The Ask</div>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);margin-bottom:14px;">Bud Light had a TV spot called "Magnet" where a woman single-handedly carries a full round of freshly poured pints to her friends. The brief was to turn that moment into a social movement around their new tagline: Easy to Drink, Easy to Enjoy.</p>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);">We built the #EasyCarryContest: submit your carry, win $15,000 and tickets to the Final Four. The campaign needed to work across paid influencers, organic meme content, a live stunt, and fan UGC simultaneously.</p>
+    </div>
+    <div>
+      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:#e8520a;margin-bottom:16px;">The Result</div>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);margin-bottom:14px;">6.2 million impressions in the first 72 hours. Over 400 fan video submissions. Druski, Allison Kuch, and Rachel Demita all created challenge content. Pat McAfee ran it on his show and had his team attempt the carry live.</p>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);">Jordan Knapp took the campaign to Madison Square Garden for the Sweet 16. Her live carry went viral on Instagram: 2 million views, picked up by meme accounts across Doing Things Media's network. A TV character became an internet moment. That was the whole play.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;">
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">6.2M Impressions / 72hrs</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">2M+ Viral Views</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">400+ Fan Submissions</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Druski</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Pat McAfee</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Madison Square Garden</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Final Four</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">draftLine</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-atlanta-bouncers" style="display:none;">
+  <div style="font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:#e8520a;display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+    <span style="display:inline-block;width:24px;height:1px;background:#e8520a;flex-shrink:0;"></span>
+    Atlanta Bouncers &nbsp;&middot;&nbsp; Major League Pickleball &nbsp;&middot;&nbsp; Anheuser-Busch
+  </div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:clamp(32px,4.5vw,58px);line-height:1.1;color:#f0ebe2;margin-bottom:16px;">
+    Built a team.<br><em style="font-style:italic;color:#4a8c50;">From a blank page.</em>
+  </h2>
+  <p style="font-size:15px;font-weight:300;line-height:1.75;color:rgba(240,235,226,0.5);margin-bottom:48px;max-width:720px;">Anheuser-Busch bought expansion rights to an Atlanta-based Major League Pickleball team and handed me a blank page. No name. No colors. No logo. Just a city, a sport on the rise, and a beer company that knew how to own a room.</p>
+  <!-- Hero header - full width -->
+  <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/imgi_3_64c7e9d6693027544f88128c_B1E8A93D-9B6A-4ACC-A97F-E79BD5FB069E_1_h2ctva.jpg" alt="Atlanta Bouncers" style="width:100%;max-height:480px;object-fit:cover;display:block;margin-bottom:3px;">
+  <!-- 2x2 grid -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:3px;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/imgi_4_64c7e9e26722f87953b582ce_E42FC48F-3A10-461E-93AD-C17D4F22FFF2_1_dwhvpn.jpg" alt="Atlanta Bouncers identity" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/imgi_5_64c7e9e2430647a6ebb0b2dc_DA4FE800-BB36-49E6-86A0-94C041CB6C60_1_srp9eg.jpg" alt="Atlanta Bouncers branding" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:3px;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/imgi_6_64c7e9e26cf512a71b5748f7_BB7CC27D-6DCA-4BE4-BC8B-362A5447CF5E_1_moq2do.jpg" alt="Atlanta Bouncers logo system" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/imgi_2_64c7ecf624f4f4b468e9b1c4_Bouncers_horizontalheader_1_rvf64s.jpg" alt="Atlanta Bouncers horizontal" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:64px;padding-top:64px;border-top:1px solid rgba(240,235,226,0.08);">
+    <div>
+      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:#e8520a;margin-bottom:16px;">The Ask</div>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);margin-bottom:14px;">Pickleball went from backyard sport to primetime in about 18 months. Anheuser-Busch saw the wave coming and bought in early, securing expansion team rights for an Atlanta-based MLP franchise. I was brought in to build the entire brand identity from scratch: name, logo, color system, apparel direction.</p>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);">The challenge was marrying two things that don't obviously go together: the credibility of professional sport and the energy of a beer brand that knows how to have a good time. Atlanta added a third layer.</p>
+    </div>
+    <div>
+      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:#e8520a;margin-bottom:16px;">The Result</div>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);margin-bottom:14px;">Introducing the Atlanta Bouncers. The bald eagle nods to Atlanta's tradition of bird-based sports teams. His arms are crossed, his stance is bouncer energy, and he's looking rightward: a direct reference to Anheuser-Busch's forward-looking brand ethos.</p>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);">The color system roots the team in Georgia: Peach for the state nickname, Barley Gold for the beer, Matte Black because every Atlanta team wears it. Nothing in this identity is accidental.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;">
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Identity from Scratch</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Logo Design</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Color System</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Major League Pickleball</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Anheuser-Busch</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-cowboy-ski-club" style="display:none;">
+  <div style="font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:#e8520a;display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+    <span style="display:inline-block;width:24px;height:1px;background:#e8520a;flex-shrink:0;"></span>
+    Cowboy Ski Club &nbsp;&middot;&nbsp; Founder &nbsp;&middot;&nbsp; Brand Identity &nbsp;&middot;&nbsp; Colorado
+  </div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:clamp(32px,4.5vw,58px);line-height:1.1;color:#f0ebe2;margin-bottom:16px;">
+    Cowboys were<br><em style="font-style:italic;color:#4a8c50;">the original riders.</em>
+  </h2>
+  <p style="font-size:15px;font-weight:300;line-height:1.75;color:rgba(240,235,226,0.5);margin-bottom:48px;max-width:720px;">Before Gore-Tex. Before ski passes and park rats and hype drops. Cowboys were already riding mountains in Colorado. I built Cowboy Ski Club to honor that — and to carve out space in a mountain lifestyle world that forgot where it came from.</p>
+
+  <!-- Hero header image -->
+  <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/428513300_1110733816624848_3317218628928142700_n_1_fi7up6.jpg" alt="Cowboy Ski Club" style="width:100%;max-height:520px;object-fit:cover;object-position:center;display:block;margin-bottom:3px;">
+
+  <!-- 2×2 lifestyle photos -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:3px;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/461791570_1094353625588971_7276857188935373154_n_1_onfymi.webp" alt="Cowboy Ski Club lifestyle" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/477131939_17883436815226007_211467322133769965_n_1_zwgfgy.webp" alt="Cowboy Ski Club" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+  </div>
+
+  <!-- 2 MP4 videos side by side -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:3px;">
+    <div>
+      <div style="font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(240,235,226,0.35);margin-bottom:10px;">Brand Film</div>
+      <video style="width:100%;display:block;" autoplay muted loop playsinline>
+        <source src="https://res.cloudinary.com/dbbx2wfwm/video/upload/02b03d0f84b136a5786bb7b3a6903280_t1pdzt.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div>
+      <div style="font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(240,235,226,0.35);margin-bottom:10px;">Campaign</div>
+      <video style="width:100%;display:block;" autoplay muted loop playsinline>
+        <source src="https://res.cloudinary.com/dbbx2wfwm/video/upload/e4639ab1d03ae31f9f65cc73104d1a24_lomi9b.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <!-- Apparel lineup -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-bottom:3px;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/CSC_faded_navy_front_folded_xmb3ze.webp" alt="CSC Faded Navy" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/CSC_treeline_camo_front_bolo_ome25y.webp" alt="CSC Treeline Camo" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/CSC_crew_back_web_fq6lmw.webp" alt="CSC Crew Back" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block;">
+  </div>
+
+  <!-- Brand board / banner full width -->
+  <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/CSC_Banner_2026_1_8_ovyeyc.webp" alt="Cowboy Ski Club 2026 banner" style="width:100%;display:block;margin-bottom:3px;">
+
+  <!-- Remaining lifestyle/brand shots -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:3px;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/59c1456e4063cd0fb8bc5a3f205cb480_b11p0l.jpg" alt="Cowboy Ski Club" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/ef2699c327b0a5e1474ecf7877ff45de_kwtqqp.jpg" alt="Cowboy Ski Club" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+  </div>
+
+  <!-- Full brand artboard — uncropped -->
+  <div style="margin-bottom:3px;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/Artboard_3_1_tby7lg.webp" alt="Cowboy Ski Club brand board" style="width:100%;display:block;object-fit:contain;">
+  </div>
+
+  <!-- Copy -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:64px;padding-top:64px;border-top:1px solid rgba(240,235,226,0.08);">
+    <div>
+      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:#e8520a;margin-bottom:16px;">The Origin</div>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);margin-bottom:14px;">I grew up in Colorado. The mountains weren't a destination — they were Tuesday. And the culture I grew up in had two pulls that everyone else kept separate: the ranch and the slope. Cowboys riding down the same mountains that ski brands were turning into something I didn't recognize.</p>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);">The mountain lifestyle space had been taken over by parkrat energy, tech fabrics, and hype-driven streetwear brands with no roots. The western tradition — the cheeky phrases, the shared love of cold air and open space — was completely absent. Cowboy Ski Club was built to fill that gap.</p>
+    </div>
+    <div>
+      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:#e8520a;margin-bottom:16px;">The Brand</div>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);margin-bottom:14px;">CSC lives at the intersection of two cultures that were always the same culture. It's wearable for the actual cowboy in Wyoming and the one who moved to Austin or LA and still wants to rep where they came from. The attitude is shared: irreverent, outdoors-first, built to last.</p>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);">We're expanding into ski technical gear — because the original riders deserve proper kit. The brand I built and continue to build from the ground up: identity, apparel, community, and content.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;">
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Founder</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Brand Identity</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Apparel Design</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Colorado Roots</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Ski Technical</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">cowboyskiclub.com ↗</span>
+      </div>
+      <a href="https://cowboyskiclub.com" target="_blank" rel="noopener" style="display:inline-block;margin-top:24px;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:#f0ebe2;background:#e8520a;padding:12px 28px;text-decoration:none;">Visit Cowboy Ski Club ↗</a>
+    </div>
+  </div>
+</div>
+
+<div id="modal-nhl-reverse-retro" style="display:none;">
+  <div style="font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:#e8520a;display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+    <span style="display:inline-block;width:24px;height:1px;background:#e8520a;flex-shrink:0;"></span>
+    Nashville Predators &nbsp;&middot;&nbsp; NHL &nbsp;&middot;&nbsp; Adidas Hockey &nbsp;&middot;&nbsp; Lead Designer
+  </div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:clamp(32px,4.5vw,58px);line-height:1.1;color:#f0ebe2;margin-bottom:16px;">
+    Back to '98.<br><em style="font-style:italic;color:#4a8c50;">Forward from here.</em>
+  </h2>
+  <p style="font-size:15px;font-weight:300;line-height:1.75;color:rgba(240,235,226,0.5);margin-bottom:48px;max-width:720px;">The NHL asked every team to look backward and make it feel new. As Lead Designer for the Nashville Predators, I went back to the very beginning: the 1998 inaugural season sweaters that started the whole thing.</p>
+  <!-- YouTube click-through (embed disabled on this clip) -->
+  <a href="https://youtu.be/TAQ5FuhA6PY" target="_blank" rel="noopener" style="display:block;text-decoration:none;position:relative;padding-bottom:56.25%;background:#111;overflow:hidden;margin-bottom:3px;">
+    <img src="https://img.youtube.com/vi/TAQ5FuhA6PY/maxresdefault.jpg" alt="Nashville Predators Reverse Retro Reveal" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" onerror="this.src='https://img.youtube.com/vi/TAQ5FuhA6PY/hqdefault.jpg'">
+    <div style="position:absolute;inset:0;background:rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;">
+      <div style="width:72px;height:72px;background:rgba(232,82,10,0.92);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+        <div style="width:0;height:0;border-style:solid;border-width:14px 0 14px 26px;border-color:transparent transparent transparent #f0ebe2;margin-left:6px;"></div>
+      </div>
+    </div>
+    <div style="position:absolute;top:16px;left:16px;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:#f0ebe2;background:rgba(13,17,23,0.7);padding:5px 12px;">Official NHL Reveal Video ↗</div>
+    <div style="position:absolute;bottom:14px;left:16px;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(240,235,226,0.5);">Watch on YouTube ↗</div>
+  </a>
+
+  <!-- 2×2 on-ice photos -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:3px;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/64c5e9654898da1574edc0bd_RR_3_zxwxqh.jpg" alt="Players on ice" style="width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center top;display:block;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/64c5e965111fbd713e2c3940_RR_4_ylfoxi.jpg" alt="Predators reverse retro" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:3px;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/64c5e95b54d6bc13eb11e706_RR_1_s5ea93.jpg" alt="Jersey detail" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/64c5e9665098be53647787bf_RR_5_rjc5x6.jpg" alt="Jersey back" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+  </div>
+
+  <!-- Full layout sheet — uncropped, shows everything -->
+  <div style="margin-bottom:3px;">
+    <div style="font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(240,235,226,0.35);margin-bottom:10px;">Design Concepts</div>
+    <img src="https://res.cloudinary.com/dbbx2wfwm/image/upload/64c5e9d916fce3dec254bd00_Reverse_Retro_layout-01_lpweyn.png" alt="Reverse Retro design layout" style="width:100%;display:block;object-fit:contain;">
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:64px;padding-top:64px;border-top:1px solid rgba(240,235,226,0.08);">
+    <div>
+      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:#e8520a;margin-bottom:16px;">The Ask</div>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);margin-bottom:14px;">The NHL partnered with Adidas on a league-wide alternate jersey initiative: every team reinterprets a piece of its own history with a modern recolor. As Lead Designer for the Nashville Predators, I was responsible for delivering a jersey that respected the franchise's legacy without feeling like a costume.</p>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);">The challenge with Nashville is that the history is short but specific. The Preds only entered the league in 1998, so every design decision carries real weight. Fans remember everything.</p>
+    </div>
+    <div>
+      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:#e8520a;margin-bottom:16px;">The Result</div>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);margin-bottom:14px;">I drew directly from the original 1998 inaugural season sweaters. The silver arm striping came back. The fossil sabertooth patch came back. The gold stayed dominant because Nashville is a gold team and that was never up for debate.</p>
+      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);">The design went through multiple rounds of concepts before the winner was selected. Confident, grounded, and built to last longer than one season.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;">
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Lead Designer</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">NHL x Adidas</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Reverse Retro Program</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">1998 Inaugural Season</span>
+        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#4a8c50;border:1px solid rgba(74,140,80,0.35);padding:5px 14px;">Nashville Predators</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// NAV
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// REVEAL
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// MODAL
+document.addEventListener('click',(e)=>{
+  const card = e.target.closest('[data-modal]');
+  if(card) openModal(card.dataset.modal);
+});
+function openModal(id){
+  const src = document.getElementById('modal-'+id);
+  if(!src) return;
+  document.getElementById('projModalInner').innerHTML = src.innerHTML;
+  document.getElementById('projModal').style.display='block';
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('projModal').style.display='none';
+  document.body.style.overflow='';
+}
+document.getElementById('projModal').addEventListener('click',(e)=>{
+  if(e.target===document.getElementById('projModal')) closeModal();
+});
+document.addEventListener('keydown',(e)=>{ if(e.key==='Escape') closeModal(); });
+
+// CONTACT FORM
+function submitForm(){
+  const name=document.getElementById('formName').value;
+  const email=document.getElementById('formEmail').value;
+  const company=document.getElementById('formCompany').value;
+  const msg=document.getElementById('formMessage').value;
+  const body=encodeURIComponent(`Name: ${name}\nCompany: ${company}\n\n${msg}`);
+  window.location.href=`mailto:paul.green008@gmail.com?subject=Portfolio Inquiry from ${name}&body=${body}`;
+}
+
+</script>
+<!-- IMAGE LIGHTBOX -->
+<div id="imgLightbox" onclick="closeLightbox()">
+  <span id="imgLightboxClose" onclick="closeLightbox()">×</span>
+  <img id="imgLightboxImg" src="" alt="" onclick="event.stopPropagation()">
+  <div id="imgLightboxHint">Click anywhere to close</div>
+</div>
+
+<script>
+function openLightbox(src, alt){
+  document.getElementById('imgLightboxImg').src = src;
+  document.getElementById('imgLightboxImg').alt = alt || '';
+  document.getElementById('imgLightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+  document.getElementById('imgLightbox').classList.remove('open');
+  document.getElementById('imgLightboxImg').src='';
+  // only restore scroll if project modal is also closed
+  if(document.getElementById('projModal').style.display !== 'block'){
+    document.body.style.overflow='';
+  }
+}
+document.addEventListener('keydown',(e)=>{ if(e.key==='Escape') closeLightbox(); });
+
+// Wire up all modal images to open lightbox on click
+function wireModalImages(){
+  const inner = document.getElementById('projModalInner');
+  if(!inner) return;
+  inner.querySelectorAll('img').forEach(img => {
+    img.style.cursor = 'zoom-in';
+    img.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openLightbox(img.src, img.alt);
+    });
+  });
+}
+// Patch openModal to wire images after content loads
+const _origOpenModal = window.openModal;
+window.openModal = function(id){
+  _origOpenModal(id);
+  setTimeout(wireModalImages, 50);
+};
+</script>
+</body>
+</html>
