@@ -197,35 +197,62 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .hero-media,.hero-media img.hero-photo{transition:none!important;clip-path:none;transform:none}
 }
 
-/* LOGO WALL — confident, readable in ~2s */
+
+/* LOGO WALL — real marks, monochrome navy, no boxes */
 .logo-rail{
-  max-width:var(--max);margin:0 auto;padding:40px var(--pad) 8px;
+  max-width:var(--max);margin:0 auto;padding:48px var(--pad) 12px;
   border-top:1px solid var(--line);
 }
-.logo-rail .eyebrow{margin-bottom:22px;color:var(--ink-mute)}
+.logo-rail .eyebrow{margin-bottom:28px;color:var(--ink-mute)}
 .logo-wall{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
+  gap:28px 24px;
+  align-items:center;
+  justify-items:center;
 }
-@media (min-width:600px){.logo-wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
-@media (min-width:1100px){.logo-wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media (min-width:600px){.logo-wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 28px}}
+@media (min-width:1000px){.logo-wall{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 32px}}
 .logo-cell{
   display:flex;align-items:center;justify-content:center;
-  min-height:84px;padding:22px 16px;
-  border:1.5px solid var(--ink);
+  width:100%;min-height:56px;padding:8px 12px;
   color:var(--ink);
-  background:transparent;
+  opacity:.88;
+  transition:opacity .2s;
 }
-.logo-cell .mark{
+.logo-cell:hover{opacity:1}
+.logo-cell img,.logo-cell svg{
+  display:block;width:auto;height:clamp(34px,3.8vw,52px);
+  max-width:min(100%,210px);
+  object-fit:contain;
+  color:var(--ink);
+  fill:currentColor;
+}
+/* Optical size tweaks — taller marks vs wide wordmarks */
+.logo-cell[data-logo="nhl"] img,
+.logo-cell[data-logo="nashville-predators"] img,
+.logo-cell[data-logo="breezy"] img,
+.logo-cell[data-logo="7-eleven"] img,
+.logo-cell[data-logo="adidas"] img{
+  height:clamp(42px,4.6vw,58px);
+}
+.logo-cell[data-logo="spacex"] img,
+.logo-cell[data-logo="cowboy-ski-club"] img,
+.logo-cell[data-logo="ab-inbev"] img{
+  height:clamp(22px,2.6vw,34px);
+  max-width:min(100%,200px);
+}
+.logo-cell[data-logo="x"] img{height:clamp(24px,2.8vw,32px)}
+.logo-cell .logo-word{
   font-family:var(--font-display);
-  font-size:clamp(26px,2.8vw + 12px,40px);
-  letter-spacing:-.01em;line-height:.82;text-transform:uppercase;
-  text-align:center;color:var(--ink);
+  font-size:clamp(22px,2.4vw + 8px,34px);
+  letter-spacing:-.01em;line-height:.85;text-transform:uppercase;
+  color:var(--ink);text-align:center;
 }
-.logo-cell .mark.sm{font-size:clamp(20px,2.1vw + 10px,30px)}
+.logo-cell .logo-word.sm{font-size:clamp(18px,2vw + 6px,26px)}
 @media (max-width:430px){
-  .logo-cell{min-height:72px;padding:18px 12px}
+  .logo-wall{gap:22px 16px}
+  .logo-cell{min-height:48px;padding:6px 8px}
 }
 
 .stat-band{background:var(--ink);color:var(--cream);margin-top:32px}
@@ -407,23 +434,24 @@ footer{max-width:var(--max);margin:0 auto;padding:28px var(--pad) 40px;display:f
 
 
 
-<!-- Logo wall: consistent monochrome Anton wordmarks for brands on this site / resume. -->
+
+<!-- Logo wall: SVG marks in assets/logos/ (monochrome via currentColor). Wordmarks only where no reliable SVG. -->
 <section class="logo-rail" aria-label="Brands and partners">
   <p class="eyebrow">Brands &amp; partners</p>
   <div class="logo-wall">
-    <div class="logo-cell"><span class="mark">SpaceX</span></div>
-    <div class="logo-cell"><span class="mark">Bud Light</span></div>
-    <div class="logo-cell"><span class="mark">AB InBev</span></div>
-    <div class="logo-cell"><span class="mark">Breezy</span></div>
-    <div class="logo-cell"><span class="mark">NHL</span></div>
-    <div class="logo-cell"><span class="mark sm">Nashville Predators</span></div>
-    <div class="logo-cell"><span class="mark">adidas</span></div>
-    <div class="logo-cell"><span class="mark">7-Eleven</span></div>
-    <div class="logo-cell"><span class="mark">BABE Wine</span></div>
-    <div class="logo-cell"><span class="mark">CACTI</span></div>
-    <div class="logo-cell"><span class="mark sm">WM Phoenix Open</span></div>
-    <div class="logo-cell"><span class="mark sm">Cowboy Ski Club</span></div>
-    <div class="logo-cell"><span class="mark">X</span></div>
+    <div class="logo-cell" data-logo="spacex"><img src="assets/logos/spacex.svg" alt="SpaceX" width="160" height="48" loading="lazy" decoding="async"></div>
+    <div class="logo-cell" data-logo="word"><span class="logo-word">Bud Light</span></div>
+    <div class="logo-cell" data-logo="ab-inbev"><img src="assets/logos/ab-inbev.svg" alt="AB InBev" width="160" height="48" loading="lazy" decoding="async"></div>
+    <div class="logo-cell" data-logo="breezy"><img src="assets/logos/breezy.svg" alt="Breezy" width="160" height="48" loading="lazy" decoding="async"></div>
+    <div class="logo-cell" data-logo="nhl"><img src="assets/logos/nhl.svg" alt="NHL" width="160" height="48" loading="lazy" decoding="async"></div>
+    <div class="logo-cell" data-logo="nashville-predators"><img src="assets/logos/nashville-predators.svg" alt="Nashville Predators" width="160" height="48" loading="lazy" decoding="async"></div>
+    <div class="logo-cell" data-logo="adidas"><img src="assets/logos/adidas.svg" alt="adidas" width="160" height="48" loading="lazy" decoding="async"></div>
+    <div class="logo-cell" data-logo="7-eleven"><img src="assets/logos/7-eleven.svg" alt="7-Eleven" width="160" height="48" loading="lazy" decoding="async"></div>
+    <div class="logo-cell" data-logo="word"><span class="logo-word">BABE Wine</span></div>
+    <div class="logo-cell" data-logo="word"><span class="logo-word">CACTI</span></div>
+    <div class="logo-cell" data-logo="word"><span class="logo-word sm">WM Phoenix Open</span></div>
+    <div class="logo-cell" data-logo="cowboy-ski-club"><img src="assets/logos/cowboy-ski-club.svg" alt="Cowboy Ski Club" width="160" height="48" loading="lazy" decoding="async"></div>
+    <div class="logo-cell" data-logo="x"><img src="assets/logos/x.svg" alt="X" width="160" height="48" loading="lazy" decoding="async"></div>
   </div>
 </section>
 
