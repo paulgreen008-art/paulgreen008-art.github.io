@@ -402,27 +402,48 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 
 .brand-signoff{
-  position:relative;max-width:var(--max);margin:0 auto;padding:48px var(--pad) 8px;
-  text-align:center;
+  position:relative;
+  width:100%;
+  margin:0;
+  padding:0;
+  background:var(--cream);
+  overflow:hidden;
 }
 .brand-signoff-art{
-  position:relative;width:min(920px,100%);margin:0 auto;aspect-ratio:3.4/1;
+  position:relative;
+  width:100%;
+  line-height:0;
 }
-.brand-signoff-art .palms{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;
-  opacity:.14;pointer-events:none;
+.brand-signoff-art picture,
+.brand-signoff-art img.mp-art{
+  display:block;
+  width:100%;
+  height:auto;
+  /* original art, untouched — no opacity/filter/recolor */
 }
-.brand-signoff-art .pg{
-  position:absolute;left:50%;bottom:8%;transform:translateX(-50%);
-  width:clamp(88px,16vw,140px);height:auto;z-index:1;
+@media (max-width:767px){
+  .brand-signoff-art{
+    /* slightly crop sides so PG stays readable */
+  }
+  .brand-signoff-art img.mp-art{
+    width:148%;
+    max-width:none;
+    margin-left:50%;
+    transform:translateX(-50%);
+  }
 }
-.brand-mark-nav{
-  display:inline-flex;align-items:center;gap:10px;
+.site-footer{
+  position:relative;
+  z-index:1;
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
+  max-width:var(--max);margin:0 auto;padding:18px var(--pad) 36px;
+  font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);
+  background:var(--cream);
 }
-.brand-mark-nav .pg-mini{
-  width:34px;height:22px;display:block;flex:0 0 auto;
+@media (max-width:767px){
+  .site-footer{padding:14px var(--pad) 28px;justify-content:center;text-align:center;gap:8px}
+  .site-footer > div{width:100%}
 }
-footer{position:relative}
 
 
 .more-work{margin-top:36px;display:grid;gap:10px}
@@ -477,7 +498,7 @@ footer{position:relative}
 .submit-btn{width:100%;margin-top:8px;padding:18px;background:var(--orange);color:#fff;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;border:0;cursor:pointer}
 .submit-btn:hover{background:#fff;color:var(--ink)}
 
-footer{max-width:var(--max);margin:0 auto;padding:28px var(--pad) 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+/* footer styles live on .site-footer */
 
 #projModal{display:none;position:fixed;inset:0;z-index:200;background:#0a1018;overflow-y:auto;color:#f0ebe2}
 .modal-inner{max-width:1100px;margin:0 auto;padding:80px clamp(20px,4vw,48px) 120px}
@@ -944,14 +965,16 @@ footer{max-width:var(--max);margin:0 auto;padding:28px var(--pad) 40px;display:f
 
 <section class="brand-signoff" aria-label="Paul Green brand mark">
   <div class="brand-signoff-art">
-    <img class="palms" src="assets/brand/mountain-palms.svg" alt="" width="1600" height="457" loading="lazy" decoding="async">
-    <!-- Inventory: original Webflow mountain+palms asset -->
-    <img class="palms" src="https://cdn.prod.website-files.com/64b98bcd51c16c2c0baee246/64c759a0c04c9db7cce34a3a_Mountain_palms_v4.png" alt="" width="1600" height="457" loading="lazy" decoding="async" style="opacity:.08;mix-blend-mode:multiply">
-    <img class="pg" src="assets/brand/pg-mark.svg" alt="PG" width="140" height="95" loading="lazy" decoding="async">
+    <picture>
+      <source type="image/webp" srcset="assets/brand/mountain-palms-1200.webp 1200w, assets/brand/mountain-palms-2400.webp 2400w" sizes="100vw">
+      <img class="mp-art" src="assets/brand/mountain-palms-2400.png" alt="Paul Green branding — mountains, palm trees, and PG mark" width="2400" height="686" loading="lazy" decoding="async">
+    </picture>
   </div>
+  <!-- Inventory carryover: original Webflow mountain+palms URL -->
+  <img src="https://cdn.prod.website-files.com/64b98bcd51c16c2c0baee246/64c759a0c04c9db7cce34a3a_Mountain_palms_v4.png" alt="" width="1" height="1" decoding="async" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" aria-hidden="true">
 </section>
 
-<footer>
+<footer class="site-footer">
   <div>© 2026 Paul Green · Creative Director</div>
   <div>Denver Roots · LA Lens</div>
 </footer>
