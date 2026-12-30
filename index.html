@@ -327,14 +327,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   clip-path:inset(0);
   transform:none;
 }
-.work-sticky-cue{
-  position:sticky;top:76px;z-index:6;display:flex;justify-content:flex-end;
-  margin:-12px 0 8px;pointer-events:none;
-}
-.work-sticky-cue a{
-  pointer-events:auto;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
-  background:rgba(244,241,232,.92);border:1px solid var(--line);padding:8px 12px;backdrop-filter:blur(8px);
-}
 .stat-band .count-val{display:inline-block;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){
   .work-row .work-thumb{clip-path:none;transform:none;transition:none}
@@ -600,10 +592,9 @@ footer{max-width:var(--max);margin:0 auto;padding:28px var(--pad) 40px;display:f
 </section>
 
 <section class="section" id="work">
-  <div class="work-sticky-cue"><a href="#contact">Jump to contact ↓</a></div>
   <div class="section-head">
     <h2 class="display-md" data-mask-reveal><span class="mask"><span class="word" style="--d:0.00s">SELECTED</span></span> <span class="mask"><span class="word" style="--d:0.05s">WORK</span></span></h2>
-    <p class="eyebrow">2018 — 2026</p>
+    <p class="eyebrow"><a href="#contact" style="color:inherit">2018 — 2026 · Contact ↓</a></p>
   </div>
   <div class="work-list">
 
@@ -1538,7 +1529,7 @@ document.querySelectorAll('.reveal, .work-row').forEach(el => revObs.observe(el)
   if(!wrap || !loop) return;
 
   let pos = 0;
-  const baseSpeed = reduce ? 0 : 1.15;
+  const baseSpeed = reduce ? 0 : 1.65;
   let dragging = false, lastX = 0, lastT = 0, dragVel = 0, moved = false, paused = false;
   let half = 0;
 
