@@ -21,3 +21,7 @@ Monochrome navy treatment via `currentColor` / traced SVG fills.
 | the-players.svg | Official mark from Paul (PNG → navy mono → potrace) |
 
 PNG masters also kept alongside SVGs for the Paul-supplied marks.
+
+## Round 3
+- nhl.svg — Wikimedia NHL shield, navy fill with letter knockouts (outline-readable)
+- nashville-predators.svg — stroked outline line-mark from Wikimedia Predators paths

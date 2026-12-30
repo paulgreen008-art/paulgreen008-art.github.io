@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150" width="220" height="150" role="img" aria-label="PG">
+  <title>PG</title>
+  <!-- Orbit behind -->
+  <ellipse cx="110" cy="86" rx="86" ry="30" fill="none" stroke="#E8520A" stroke-width="3.4"
+    transform="rotate(-16 110 86)"/>
+  <!-- Blocky PG (path) -->
+  <g fill="#13263C">
+    <!-- P -->
+    <path d="M28 118 V42 H78 C98 42 112 54 112 76 C112 98 98 110 78 110 H52 V118 H28 Z M52 66 V90 H74 C82 90 88 84 88 76 C88 68 82 66 74 66 H52 Z"/>
+    <!-- G -->
+    <path d="M124 80 H168 V104 C160 114 148 118 136 118 C112 118 96 100 96 76 C96 52 112 34 136 34 C150 34 162 40 168 50 L148 62 C144 56 140 54 136 54 C124 54 116 64 116 76 C116 88 124 98 136 98 C140 98 144 96 148 94 V80 Z"/>
+  </g>
+  <!-- Orbit front (lower arc) -->
+  <path d="M30 96 Q110 128 190 96" fill="none" stroke="#E8520A" stroke-width="3.4" stroke-linecap="round"/>
+  <!-- Sparkle -->
+  <path fill="#2FA84F" transform="translate(110 30) scale(1.2)"
+    d="M0-11 L2.8-2.8 L11 0 L2.8 2.8 L0 11 L-2.8 2.8 L-11 0 L-2.8-2.8 Z"/>
+</svg>

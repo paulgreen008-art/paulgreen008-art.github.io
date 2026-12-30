@@ -348,26 +348,82 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .work-thumb img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
 .work-row.featured .work-thumb{aspect-ratio:16/9}
 @media (min-width:768px){.work-row.featured{grid-template-columns:64px 1fr 1.35fr}.work-row.featured .work-thumb{aspect-ratio:16/10}}
+.work-row.featured.locked .work-thumb{aspect-ratio:auto;min-height:280px}
+@media (min-width:768px){.work-row.featured.locked .work-thumb{aspect-ratio:16/10;min-height:0}}
 .work-row.locked{
   cursor:default;
 }
 .work-row.locked:hover{background:transparent}
 .work-thumb.locked{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-  text-align:center;padding:28px 24px;
-  background:linear-gradient(160deg, rgba(19,38,60,.06), rgba(19,38,60,.12));
-  color:var(--ink);
-  border:0;
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;gap:16px;
+  text-align:left;padding:22px 22px 20px;
+  background:var(--navy);color:var(--cream);
+  border:0;min-height:100%;
 }
-.work-thumb.locked .lock-ico{
-  width:28px;height:28px;opacity:.7;
+.work-thumb.locked .sx-stars{
+  position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background:
+    radial-gradient(1px 1px at 12% 22%, rgba(244,241,232,.85), transparent),
+    radial-gradient(1.2px 1.2px at 28% 68%, rgba(244,241,232,.7), transparent),
+    radial-gradient(1px 1px at 44% 18%, rgba(244,241,232,.55), transparent),
+    radial-gradient(1.4px 1.4px at 62% 42%, rgba(244,241,232,.8), transparent),
+    radial-gradient(1px 1px at 78% 14%, rgba(244,241,232,.65), transparent),
+    radial-gradient(1.2px 1.2px at 88% 72%, rgba(244,241,232,.7), transparent),
+    radial-gradient(1px 1px at 18% 88%, rgba(244,241,232,.5), transparent),
+    radial-gradient(1px 1px at 52% 86%, rgba(244,241,232,.6), transparent);
 }
+.work-thumb.locked .sx-orbit{
+  position:absolute;right:-18%;top:8%;width:70%;height:70%;pointer-events:none;
+  border:1.5px solid rgba(232,82,10,.35);border-radius:50%;
+  transform:rotate(-18deg);
+}
+.work-thumb.locked .sx-orbit::after{
+  content:"";position:absolute;inset:14%;border:1px solid rgba(47,168,79,.28);border-radius:50%;
+}
+.work-thumb.locked .sx-top{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.work-thumb.locked .sx-mark{
+  font-family:var(--font-display);font-size:clamp(42px,5vw,64px);line-height:.8;
+  letter-spacing:-.02em;text-transform:uppercase;color:var(--cream);
+}
+.work-thumb.locked .lock-ico{width:22px;height:22px;opacity:.85;flex:0 0 auto;color:var(--orange)}
 .work-thumb.locked .lock-label{
-  font-size:13px;line-height:1.45;color:var(--ink-soft);max-width:22ch;font-weight:500;
+  position:relative;z-index:1;font-size:12px;line-height:1.4;color:rgba(244,241,232,.72);font-weight:500;max-width:none;
 }
-.work-thumb.locked .lock-kicker{
-  font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--orange);
+.work-thumb.locked .sx-list{
+  position:relative;z-index:1;list-style:none;margin:0;padding:0;display:grid;gap:6px;
 }
+.work-thumb.locked .sx-list li{
+  font-size:11px;letter-spacing:.04em;line-height:1.3;color:rgba(244,241,232,.88);
+  padding-left:12px;position:relative;
+}
+.work-thumb.locked .sx-list li::before{
+  content:"";position:absolute;left:0;top:.55em;width:5px;height:1px;background:var(--orange);
+}
+
+.brand-signoff{
+  position:relative;max-width:var(--max);margin:0 auto;padding:48px var(--pad) 8px;
+  text-align:center;
+}
+.brand-signoff-art{
+  position:relative;width:min(920px,100%);margin:0 auto;aspect-ratio:3.4/1;
+}
+.brand-signoff-art .palms{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;
+  opacity:.14;pointer-events:none;
+}
+.brand-signoff-art .pg{
+  position:absolute;left:50%;bottom:8%;transform:translateX(-50%);
+  width:clamp(88px,16vw,140px);height:auto;z-index:1;
+}
+.brand-mark-nav{
+  display:inline-flex;align-items:center;gap:10px;
+}
+.brand-mark-nav .pg-mini{
+  width:34px;height:22px;display:block;flex:0 0 auto;
+}
+footer{position:relative}
+
 
 .more-work{margin-top:36px;display:grid;gap:10px}
 @media (min-width:700px){.more-work{grid-template-columns:1fr 1fr}}
@@ -576,7 +632,6 @@ footer{max-width:var(--max);margin:0 auto;padding:28px var(--pad) 40px;display:f
       <a class="scroll-cue" href="#work">See the work <span class="arrow" aria-hidden="true">↓</span></a>
     </div>
   </div>
-  <img src="https://cdn.prod.website-files.com/64b98bcd51c16c2c0baee246/64c759a0c04c9db7cce34a3a_Mountain_palms_v4.png" alt="" width="1" height="1" decoding="async" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" aria-hidden="true">
 </section>
 
 
@@ -626,12 +681,24 @@ footer{max-width:var(--max);margin:0 auto;padding:28px var(--pad) 40px;display:f
     <p class="work-sub">Creative Design Lead · Merchandise &amp; Events · Oct 2026–Present</p>
   </div>
   <div class="work-thumb locked">
-    <svg class="lock-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/>
-      <path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      <circle cx="12" cy="16" r="1.2" fill="currentColor"/>
-    </svg>
-    <span class="lock-label">Under wraps. Work coming soon.</span>
+    <div class="sx-stars" aria-hidden="true"></div>
+    <div class="sx-orbit" aria-hidden="true"></div>
+    <div class="sx-top">
+      <div class="sx-mark">SpaceX</div>
+      <svg class="lock-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="12" cy="16" r="1.2" fill="currentColor"/>
+      </svg>
+    </div>
+    <p class="lock-label">Under wraps. Work coming soon.</p>
+    <ul class="sx-list">
+      <li>25th Anniversary Flown Hardware Collection</li>
+      <li>Custom Flown Whiskey</li>
+      <li>Starlink ‘On Earth’ Apparel</li>
+      <li>X Capsule Collections</li>
+      <li>SpaceX Supper Club at CES</li>
+    </ul>
   </div>
 </div>
 
@@ -725,7 +792,10 @@ footer{max-width:var(--max);margin:0 auto;padding:28px var(--pad) 40px;display:f
 </button>
 
 <button class="more-card reveal" type="button" data-modal="fanguard" aria-label="Open case study: Fanguard">
-  <div class="ph">Photo TBD</div>
+  <picture>
+    <source srcset="assets/fanguard-hat.webp" type="image/webp">
+    <img src="assets/fanguard-hat.jpg" alt="Fanguard padded fan hat prototype" loading="lazy" width="224" height="224">
+  </picture>
   <div>
     <h3>Fanguard</h3>
     <p>Co-founder · Fan headwear in development</p>
@@ -755,7 +825,10 @@ footer{max-width:var(--max);margin:0 auto;padding:28px var(--pad) 40px;display:f
           <h3>Fanguard</h3>
           <p style="margin-top:12px">Licensed-style fan headwear for game day. In development.</p>
         </div>
-        <div class="ph-box" data-placeholder="fanguard-ventures">Photo placeholder — Fanguard</div>
+        <picture>
+    <source srcset="assets/fanguard-hat.webp" type="image/webp">
+    <img src="assets/fanguard-hat.jpg" alt="Fanguard padded fan hat prototype" loading="lazy" width="640" height="640" style="width:100%;aspect-ratio:1;object-fit:cover;display:block">
+  </picture>
         <button type="button" class="linkish" data-modal="fanguard" style="background:none;border:0;cursor:pointer;padding:0;align-self:flex-start">View →</button>
       </article>
     </div>
@@ -868,6 +941,15 @@ footer{max-width:var(--max);margin:0 auto;padding:28px var(--pad) 40px;display:f
   </div>
 </section>
 </main>
+
+<section class="brand-signoff" aria-label="Paul Green brand mark">
+  <div class="brand-signoff-art">
+    <img class="palms" src="assets/brand/mountain-palms.svg" alt="" width="1600" height="457" loading="lazy" decoding="async">
+    <!-- Inventory: original Webflow mountain+palms asset -->
+    <img class="palms" src="https://cdn.prod.website-files.com/64b98bcd51c16c2c0baee246/64c759a0c04c9db7cce34a3a_Mountain_palms_v4.png" alt="" width="1600" height="457" loading="lazy" decoding="async" style="opacity:.08;mix-blend-mode:multiply">
+    <img class="pg" src="assets/brand/pg-mark.svg" alt="PG" width="140" height="95" loading="lazy" decoding="async">
+  </div>
+</section>
 
 <footer>
   <div>© 2026 Paul Green · Creative Director</div>
@@ -1456,7 +1538,10 @@ footer{max-width:var(--max);margin:0 auto;padding:28px var(--pad) 40px;display:f
     Fanguard
   </h2>
   <p style="font-size:15px;font-weight:300;line-height:1.75;color:rgba(240,235,226,0.55);margin-bottom:48px;max-width:720px;">Co-founder of Fanguard, a licensed-style fan headwear brand in development.</p>
-  <div class="photo-placeholder" data-placeholder="fanguard-hero"><strong>PHOTO PLACEHOLDER</strong>Fanguard product / campaign — swap when ready</div>
+  <picture>
+    <source srcset="assets/fanguard-hat.webp" type="image/webp">
+    <img src="assets/fanguard-hat.jpg" alt="Fanguard padded fan hat prototype" loading="lazy" width="1200" height="1200" style="width:100%;max-height:560px;object-fit:cover;object-position:center;display:block;margin-bottom:3px">
+  </picture>
   <div style="margin-top:48px;padding-top:48px;border-top:1px solid rgba(240,235,226,0.08);">
     <div style="display:flex;flex-wrap:wrap;gap:8px;">
       <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#2fa84f;border:1px solid rgba(47,168,79,0.45);padding:5px 14px;">Co-founder</span>
