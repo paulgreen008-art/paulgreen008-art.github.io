@@ -1,6 +1,6 @@
 # Logo sources
 
-Monochrome navy treatment applied via `currentColor` / CSS.
+Monochrome navy treatment via `currentColor` / traced SVG fills.
 
 | File | Source |
 |------|--------|
@@ -13,5 +13,11 @@ Monochrome navy treatment applied via `currentColor` / CSS.
 | x.svg | Wikimedia Commons — X logo 2023.svg |
 | breezy.svg | breezygolf.com Shopify theme asset (logo_flag.svg) |
 | cowboy-ski-club.svg | cowboyskiclub.com theme asset (csc-wordmark.svg) |
+| bud-light.svg | Official mark from Paul (PNG → navy mono → potrace) |
+| babe.svg | Official mark from Paul (PNG → navy mono → potrace) |
+| cacti.svg | Official mark from Paul (PNG → navy mono → potrace) |
+| wm-phoenix-open.svg | Official mark from Paul (PNG, green tile removed → navy mono → potrace) |
+| stitch-golf.svg | Official mark from Paul (PNG → navy mono → potrace) |
+| the-players.svg | Official mark from Paul (PNG → navy mono → potrace) |
 
-Wordmarks used in the UI (no reliable public SVG found): Bud Light, BABE Wine, CACTI, WM Phoenix Open.
+PNG masters also kept alongside SVGs for the Paul-supplied marks.

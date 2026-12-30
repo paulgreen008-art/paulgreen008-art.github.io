@@ -58,7 +58,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .js .mask .word{transform:translateY(calc(100% + .3em))}
   .js .is-shown .mask .word,
   .js [data-shown] .mask .word{
-    transform:none;transition:transform 1s cubic-bezier(.14,1,.34,1) var(--d,0s)
+    transform:none;transition:transform 1.35s cubic-bezier(.16,1,.3,1) var(--d,0s)
   }
 }
 
@@ -144,7 +144,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero-name .name{
   font-size:clamp(56px,14vw,150px);
   line-height:.82;
-  transition:transform 1.2s var(--ease), opacity .8s;
+  transition:transform 1.6s cubic-bezier(.16,1,.3,1), opacity 1s;
 }
 .hero.is-ready .hero-name .w-paul{transform:translate(-2%, -6%)}
 .hero.is-ready .hero-name .w-green{transform:translate(2%, 8%)}
@@ -232,8 +232,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   background:var(--cream);transition:background .2s,color .2s;flex:0 0 auto;
 }
 .scroll-cue:hover{background:var(--ink);color:var(--cream)}
-.scroll-cue .arrow{display:inline-block;animation:cueBounce 1.4s ease-in-out infinite}
-@keyframes cueBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.scroll-cue .arrow{display:inline-block;animation:cueBounce 2s ease-in-out infinite}
+@keyframes cueBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
 
 @media (max-width:767px){
   .hero{padding-top:72px;min-height:100svh}
@@ -252,51 +252,59 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .hero-card .cap{opacity:1;transform:none}
 }
 
-/* LOGO MARQUEE */
-.logo-rail{padding:36px 0 8px;border-top:1px solid var(--line);overflow:hidden;width:100%;max-width:100%}
-.logo-rail .eyebrow{padding:0 var(--pad);margin-bottom:18px;color:var(--ink-mute);max-width:var(--max);margin-left:auto;margin-right:auto}
-.logo-marquee{position:relative;margin-bottom:14px;overflow:hidden;width:100%;max-width:100%}
-.logo-marquee + .logo-marquee{margin-bottom:6px}
+/* LOGO MARQUEE — single row, navy mono */
+.logo-rail{padding:40px 0 12px;border-top:1px solid var(--line);overflow:hidden;width:100%;max-width:100%}
+.logo-rail .eyebrow{padding:0 var(--pad);margin-bottom:22px;color:var(--ink-mute);max-width:var(--max);margin-left:auto;margin-right:auto}
+.logo-marquee{position:relative;margin-bottom:8px;overflow:hidden;width:100%;max-width:100%}
 .logo-track{
-  display:flex;align-items:center;gap:clamp(36px,6vw,72px);
+  display:flex;align-items:center;gap:clamp(40px,5.5vw,80px);
   width:max-content;
   color:var(--ink);
-  animation:marqueeL 42s linear infinite;
+  animation:marqueeL 68s linear infinite;
 }
-.logo-marquee.reverse .logo-track{animation-name:marqueeR;animation-duration:48s}
 .logo-marquee:hover .logo-track{animation-play-state:paused}
 @keyframes marqueeL{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-@keyframes marqueeR{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
 .logo-item{
   display:inline-flex;align-items:center;justify-content:center;
-  height:52px;flex:0 0 auto;opacity:.9;
+  height:64px;flex:0 0 auto;opacity:.92;
+  background:transparent;border:0;box-shadow:none;
 }
 .logo-item img{
-  display:block;height:clamp(28px,3.4vw,44px);width:auto;max-width:170px;
+  display:block;height:clamp(30px,3.2vw,42px);width:auto;max-width:180px;
   object-fit:contain;color:var(--ink);
 }
+/* Emblem marks — give NHL / Predators wordmark-level weight */
 .logo-item[data-logo="nhl"] img,
-.logo-item[data-logo="nashville-predators"] img,
+.logo-item[data-logo="nashville-predators"] img{
+  height:clamp(48px,5.2vw,68px);max-width:none;
+}
 .logo-item[data-logo="breezy"] img,
 .logo-item[data-logo="7-eleven"] img,
-.logo-item[data-logo="adidas"] img{height:clamp(34px,4vw,52px)}
+.logo-item[data-logo="adidas"] img,
+.logo-item[data-logo="cacti"] img,
+.logo-item[data-logo="babe"] img,
+.logo-item[data-logo="bud-light"] img{
+  height:clamp(34px,3.8vw,50px);
+}
+.logo-item[data-logo="wm-phoenix-open"] img{
+  height:clamp(42px,4.6vw,60px);max-width:150px;
+}
+.logo-item[data-logo="the-players"] img,
+.logo-item[data-logo="stitch-golf"] img{
+  height:clamp(28px,3vw,40px);max-width:200px;
+}
 .logo-item[data-logo="spacex"] img,
 .logo-item[data-logo="cowboy-ski-club"] img,
-.logo-item[data-logo="ab-inbev"] img{height:clamp(22px,2.6vw,32px);max-width:190px}
-.logo-item .logo-word{
-  font-family:var(--font-display);font-size:clamp(22px,2.2vw + 8px,32px);
-  letter-spacing:-.01em;line-height:1;text-transform:uppercase;white-space:nowrap;color:var(--ink);
-}
-.logo-item .logo-word.sm{font-size:clamp(18px,1.8vw + 6px,26px)}
+.logo-item[data-logo="ab-inbev"] img{height:clamp(22px,2.5vw,32px);max-width:200px}
+.logo-item[data-logo="x"] img{height:clamp(22px,2.4vw,30px)}
 @media (max-width:767px){
-  .logo-marquee.reverse{display:none}
-  .logo-track{animation-duration:32s;gap:28px}
-  .logo-item{height:44px}
+  .logo-track{animation-duration:52s;gap:32px}
+  .logo-item{height:56px}
+  .logo-item[data-logo="nhl"] img,
+  .logo-item[data-logo="nashville-predators"] img{height:48px}
 }
 @media (prefers-reduced-motion:reduce){
-  .logo-track{animation:none!important;flex-wrap:wrap;width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad);justify-content:center;row-gap:20px}
-  .logo-marquee.reverse{display:block}
-  .logo-marquee.reverse .logo-track{display:none}
+  .logo-track{animation:none!important;flex-wrap:wrap;width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad);justify-content:center;row-gap:22px}
 }
 
 .stat-band{background:var(--ink);color:var(--cream);margin-top:32px}
@@ -320,7 +328,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .work-row .work-thumb{
   clip-path:inset(12% 8% 12% 8%);
   transform:scale(.96);
-  transition:clip-path .9s var(--ease), transform .9s var(--ease);
+  transition:clip-path 1.35s cubic-bezier(.16,1,.3,1), transform 1.35s cubic-bezier(.16,1,.3,1);
 }
 .work-row.visible .work-thumb,
 .work-row.is-in .work-thumb{
@@ -337,13 +345,28 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .work-sub{font-size:15px;color:var(--ink-soft);max-width:46ch;line-height:1.45}
 .work-thumb{overflow:hidden;aspect-ratio:16/10;background:var(--navy);order:-1}
 @media (min-width:768px){.work-thumb{order:0;aspect-ratio:4/3}}
-.work-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.work-thumb img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
 .work-row.featured .work-thumb{aspect-ratio:16/9}
 @media (min-width:768px){.work-row.featured{grid-template-columns:64px 1fr 1.35fr}.work-row.featured .work-thumb{aspect-ratio:16/10}}
-.work-thumb.ph{
-  display:grid;place-items:center;text-align:center;padding:20px;
-  background:repeating-linear-gradient(-45deg,rgba(19,38,60,.07),rgba(19,38,60,.07) 8px,transparent 8px,transparent 16px);
-  color:var(--ink-mute);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700
+.work-row.locked{
+  cursor:default;
+}
+.work-row.locked:hover{background:transparent}
+.work-thumb.locked{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  text-align:center;padding:28px 24px;
+  background:linear-gradient(160deg, rgba(19,38,60,.06), rgba(19,38,60,.12));
+  color:var(--ink);
+  border:0;
+}
+.work-thumb.locked .lock-ico{
+  width:28px;height:28px;opacity:.7;
+}
+.work-thumb.locked .lock-label{
+  font-size:13px;line-height:1.45;color:var(--ink-soft);max-width:22ch;font-weight:500;
+}
+.work-thumb.locked .lock-kicker{
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--orange);
 }
 
 .more-work{margin-top:36px;display:grid;gap:10px}
@@ -409,7 +432,7 @@ footer{max-width:var(--max);margin:0 auto;padding:28px var(--pad) 40px;display:f
 #imgLightbox img{max-width:92vw;max-height:92vh;object-fit:contain}
 #imgLightboxClose{position:absolute;top:24px;right:32px;font-size:32px;color:rgba(240,235,226,.55);cursor:pointer;line-height:1;background:none;border:0}
 #imgLightboxHint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(240,235,226,.3)}
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 1.2s cubic-bezier(.16,1,.3,1),transform 1.2s cubic-bezier(.16,1,.3,1)}
 .reveal.visible{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 .photo-placeholder{
@@ -559,14 +582,11 @@ footer{max-width:var(--max);margin:0 auto;padding:28px var(--pad) 40px;display:f
 
 
 
-<!-- Logo wall: SVG marks in assets/logos/ (monochrome via currentColor). Wordmarks only where no reliable SVG. Infinite marquee. -->
+<!-- Logo wall: SVG marks in assets/logos/ (navy mono). Official Paul files for Bud Light, BABE, CACTI, WM, Stitch Golf, THE PLAYERS. Single-row marquee. -->
 <section class="logo-rail" aria-label="Brands and partners">
   <p class="eyebrow">Brands &amp; partners</p>
   <div class="logo-marquee">
-    <div class="logo-track"><div class="logo-item" data-logo="spacex"><img src="assets/logos/spacex.svg" alt="SpaceX" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="word"><span class="logo-word">Bud Light</span></div><div class="logo-item" data-logo="ab-inbev"><img src="assets/logos/ab-inbev.svg" alt="AB InBev" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="breezy"><img src="assets/logos/breezy.svg" alt="Breezy" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="nhl"><img src="assets/logos/nhl.svg" alt="NHL" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="nashville-predators"><img src="assets/logos/nashville-predators.svg" alt="Nashville Predators" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="adidas"><img src="assets/logos/adidas.svg" alt="adidas" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="7-eleven"><img src="assets/logos/7-eleven.svg" alt="7-Eleven" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="word"><span class="logo-word">BABE Wine</span></div><div class="logo-item" data-logo="word"><span class="logo-word">CACTI</span></div><div class="logo-item" data-logo="word"><span class="logo-word sm">WM Phoenix Open</span></div><div class="logo-item" data-logo="cowboy-ski-club"><img src="assets/logos/cowboy-ski-club.svg" alt="Cowboy Ski Club" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="x"><img src="assets/logos/x.svg" alt="X" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="spacex"><img src="assets/logos/spacex.svg" alt="SpaceX" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="word"><span class="logo-word">Bud Light</span></div><div class="logo-item" data-logo="ab-inbev"><img src="assets/logos/ab-inbev.svg" alt="AB InBev" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="breezy"><img src="assets/logos/breezy.svg" alt="Breezy" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="nhl"><img src="assets/logos/nhl.svg" alt="NHL" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="nashville-predators"><img src="assets/logos/nashville-predators.svg" alt="Nashville Predators" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="adidas"><img src="assets/logos/adidas.svg" alt="adidas" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="7-eleven"><img src="assets/logos/7-eleven.svg" alt="7-Eleven" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="word"><span class="logo-word">BABE Wine</span></div><div class="logo-item" data-logo="word"><span class="logo-word">CACTI</span></div><div class="logo-item" data-logo="word"><span class="logo-word sm">WM Phoenix Open</span></div><div class="logo-item" data-logo="cowboy-ski-club"><img src="assets/logos/cowboy-ski-club.svg" alt="Cowboy Ski Club" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="x"><img src="assets/logos/x.svg" alt="X" width="160" height="48" loading="lazy" decoding="async"></div></div>
-  </div>
-  <div class="logo-marquee reverse" aria-hidden="true">
-    <div class="logo-track"><div class="logo-item" data-logo="spacex"><img src="assets/logos/spacex.svg" alt="SpaceX" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="word"><span class="logo-word">Bud Light</span></div><div class="logo-item" data-logo="ab-inbev"><img src="assets/logos/ab-inbev.svg" alt="AB InBev" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="breezy"><img src="assets/logos/breezy.svg" alt="Breezy" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="nhl"><img src="assets/logos/nhl.svg" alt="NHL" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="nashville-predators"><img src="assets/logos/nashville-predators.svg" alt="Nashville Predators" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="adidas"><img src="assets/logos/adidas.svg" alt="adidas" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="7-eleven"><img src="assets/logos/7-eleven.svg" alt="7-Eleven" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="word"><span class="logo-word">BABE Wine</span></div><div class="logo-item" data-logo="word"><span class="logo-word">CACTI</span></div><div class="logo-item" data-logo="word"><span class="logo-word sm">WM Phoenix Open</span></div><div class="logo-item" data-logo="cowboy-ski-club"><img src="assets/logos/cowboy-ski-club.svg" alt="Cowboy Ski Club" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="x"><img src="assets/logos/x.svg" alt="X" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="spacex"><img src="assets/logos/spacex.svg" alt="SpaceX" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="word"><span class="logo-word">Bud Light</span></div><div class="logo-item" data-logo="ab-inbev"><img src="assets/logos/ab-inbev.svg" alt="AB InBev" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="breezy"><img src="assets/logos/breezy.svg" alt="Breezy" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="nhl"><img src="assets/logos/nhl.svg" alt="NHL" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="nashville-predators"><img src="assets/logos/nashville-predators.svg" alt="Nashville Predators" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="adidas"><img src="assets/logos/adidas.svg" alt="adidas" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="7-eleven"><img src="assets/logos/7-eleven.svg" alt="7-Eleven" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="word"><span class="logo-word">BABE Wine</span></div><div class="logo-item" data-logo="word"><span class="logo-word">CACTI</span></div><div class="logo-item" data-logo="word"><span class="logo-word sm">WM Phoenix Open</span></div><div class="logo-item" data-logo="cowboy-ski-club"><img src="assets/logos/cowboy-ski-club.svg" alt="Cowboy Ski Club" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="x"><img src="assets/logos/x.svg" alt="X" width="160" height="48" loading="lazy" decoding="async"></div></div>
+    <div class="logo-track"><div class="logo-item" data-logo="spacex"><img src="assets/logos/spacex.svg" alt="SpaceX" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="bud-light"><img src="assets/logos/bud-light.svg" alt="Bud Light" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="ab-inbev"><img src="assets/logos/ab-inbev.svg" alt="AB InBev" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="breezy"><img src="assets/logos/breezy.svg" alt="Breezy" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="nhl"><img src="assets/logos/nhl.svg" alt="NHL" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="nashville-predators"><img src="assets/logos/nashville-predators.svg" alt="Nashville Predators" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="adidas"><img src="assets/logos/adidas.svg" alt="adidas" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="7-eleven"><img src="assets/logos/7-eleven.svg" alt="7-Eleven" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="babe"><img src="assets/logos/babe.svg" alt="BABE" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="cacti"><img src="assets/logos/cacti.svg" alt="CACTI" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="wm-phoenix-open"><img src="assets/logos/wm-phoenix-open.svg" alt="WM Phoenix Open" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="stitch-golf"><img src="assets/logos/stitch-golf.svg" alt="Stitch Golf" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="the-players"><img src="assets/logos/the-players.svg" alt="THE PLAYERS" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="cowboy-ski-club"><img src="assets/logos/cowboy-ski-club.svg" alt="Cowboy Ski Club" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="x"><img src="assets/logos/x.svg" alt="X" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="spacex"><img src="assets/logos/spacex.svg" alt="SpaceX" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="bud-light"><img src="assets/logos/bud-light.svg" alt="Bud Light" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="ab-inbev"><img src="assets/logos/ab-inbev.svg" alt="AB InBev" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="breezy"><img src="assets/logos/breezy.svg" alt="Breezy" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="nhl"><img src="assets/logos/nhl.svg" alt="NHL" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="nashville-predators"><img src="assets/logos/nashville-predators.svg" alt="Nashville Predators" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="adidas"><img src="assets/logos/adidas.svg" alt="adidas" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="7-eleven"><img src="assets/logos/7-eleven.svg" alt="7-Eleven" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="babe"><img src="assets/logos/babe.svg" alt="BABE" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="cacti"><img src="assets/logos/cacti.svg" alt="CACTI" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="wm-phoenix-open"><img src="assets/logos/wm-phoenix-open.svg" alt="WM Phoenix Open" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="stitch-golf"><img src="assets/logos/stitch-golf.svg" alt="Stitch Golf" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="the-players"><img src="assets/logos/the-players.svg" alt="THE PLAYERS" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="cowboy-ski-club"><img src="assets/logos/cowboy-ski-club.svg" alt="Cowboy Ski Club" width="160" height="48" loading="lazy" decoding="async"></div><div class="logo-item" data-logo="x"><img src="assets/logos/x.svg" alt="X" width="160" height="48" loading="lazy" decoding="async"></div></div>
   </div>
 </section>
 
@@ -585,8 +605,8 @@ footer{max-width:var(--max);margin:0 auto;padding:28px var(--pad) 40px;display:f
       <p class="label">Finalist 2022 — BABE Wine × NFL</p>
     </div>
     <div>
-      <div class="num" data-mask-reveal><span class="count-val" data-count="200" data-suffix="M+">0</span></div>
-      <p class="label">Combined followers across DTM brands</p>
+      <div class="num" data-mask-reveal>PATENT</div>
+      <p class="label">Fanguard headwear design patent in progress</p>
     </div>
   </div>
 </section>
@@ -599,14 +619,21 @@ footer{max-width:var(--max);margin:0 auto;padding:28px var(--pad) 40px;display:f
   <div class="work-list">
 
 
-<button class="work-row featured reveal" type="button" data-modal="spacex" aria-label="Open case study: SpaceX">
+<div class="work-row featured reveal locked" aria-label="SpaceX — under wraps">
   <div class="work-num">01</div>
   <div>
     <div class="work-title">SpaceX</div>
-    <p class="work-sub">Creative Design Lead · Merchandise & Events · Oct 2026–Present</p>
+    <p class="work-sub">Creative Design Lead · Merchandise &amp; Events · Oct 2026–Present</p>
   </div>
-  <div class="work-thumb ph" aria-hidden="true">Photo placeholder<br>swap me</div>
-</button>
+  <div class="work-thumb locked">
+    <svg class="lock-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="12" cy="16" r="1.2" fill="currentColor"/>
+    </svg>
+    <span class="lock-label">Under wraps. Work coming soon.</span>
+  </div>
+</div>
 
 <button class="work-row featured reveal" type="button" data-modal="cowboy-ski-club" aria-label="Open case study: Cowboy Ski Club">
   <div class="work-num">02</div>
@@ -768,6 +795,15 @@ footer{max-width:var(--max);margin:0 auto;padding:28px var(--pad) 40px;display:f
       <div class="exp-loc">Los Angeles, CA</div>
     </article>
     <article class="exp-item reveal">
+      <div class="exp-date">2026</div>
+      <div>
+        <div class="exp-role">Freelance Creative</div>
+        <div class="exp-co">Stitch Golf</div>
+        <p class="exp-desc">Designed the 2027 PGA tournament wholesale decks for Stitch Golf — WM Phoenix Open, THE PLAYERS, PGA Championship, U.S. Open, and Ryder Cup.</p>
+      </div>
+      <div class="exp-loc">Los Angeles, CA</div>
+    </article>
+    <article class="exp-item reveal">
       <div class="exp-date">2022 — 2023</div>
       <div>
         <div class="exp-role">Art Director</div>
@@ -793,6 +829,15 @@ footer{max-width:var(--max);margin:0 auto;padding:28px var(--pad) 40px;display:f
         <p class="exp-desc">In-house designer for the Nashville Predators. Lead designer on the NHL Reverse Retro jersey program with Adidas. Game day graphics, brand collateral, and fan experience design.</p>
       </div>
       <div class="exp-loc">Nashville, TN</div>
+    </article>
+    <article class="exp-item reveal">
+      <div class="exp-date" aria-hidden="true"></div>
+      <div>
+        <div class="exp-role">Design Intern</div>
+        <div class="exp-co">Major League Baseball</div>
+        <p class="exp-desc">Design internship with Major League Baseball.</p>
+      </div>
+      <div class="exp-loc"></div>
     </article>
   </div>
 </section>
@@ -1402,49 +1447,6 @@ footer{max-width:var(--max);margin:0 auto;padding:28px var(--pad) 40px;display:f
 </div>
 
 
-
-<div id="modal-spacex" style="display:none;">
-  <div style="font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:#e8520a;display:flex;align-items:center;gap:12px;margin-bottom:20px;">
-    <span style="display:inline-block;width:24px;height:1px;background:#e8520a;flex-shrink:0;"></span>
-    SpaceX &nbsp;&middot;&nbsp; Merchandise &amp; Events &nbsp;&middot;&nbsp; Oct 2026 – Present
-  </div>
-  <h2 style="font-family:'Anton',sans-serif;font-size:clamp(36px,5vw,64px);line-height:0.85;letter-spacing:-0.01em;text-transform:uppercase;color:#f0ebe2;margin-bottom:16px;">
-    Creative Design Lead<br><span style="color:#2fa84f;">Merchandise &amp; Events</span>
-  </h2>
-  <p style="font-size:15px;font-weight:300;line-height:1.75;color:rgba(240,235,226,0.55);margin-bottom:48px;max-width:720px;">At SpaceX I lead creative across merch, packaging, and event activations — from hardware that has been to space to collections that live on Earth.</p>
-
-  <div class="photo-placeholder" data-placeholder="spacex-hero"><strong>PHOTO PLACEHOLDER</strong>SpaceX hero — swap with campaign still</div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:3px;">
-    <div class="photo-placeholder" data-placeholder="spacex-25th" style="min-height:280px;"><strong>PHOTO PLACEHOLDER</strong>25th anniversary collection — flown hardware (headwear, jackets, keychains)</div>
-    <div class="photo-placeholder" data-placeholder="spacex-whiskey" style="min-height:280px;"><strong>PHOTO PLACEHOLDER</strong>Custom flown whiskey — bottling, packaging, creator kits, ads</div>
-  </div>
-  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-bottom:3px;">
-    <div class="photo-placeholder" data-placeholder="spacex-starlink" style="min-height:200px;"><strong>PHOTO PLACEHOLDER</strong>Starlink “on earth” apparel</div>
-    <div class="photo-placeholder" data-placeholder="spacex-x" style="min-height:200px;"><strong>PHOTO PLACEHOLDER</strong>X collection capsules</div>
-    <div class="photo-placeholder" data-placeholder="spacex-supper" style="min-height:200px;"><strong>PHOTO PLACEHOLDER</strong>SpaceX Supper Club — CES Las Vegas</div>
-  </div>
-
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:64px;padding-top:64px;border-top:1px solid rgba(240,235,226,0.08);">
-    <div>
-      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:#e8520a;margin-bottom:16px;">The Work</div>
-      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);margin-bottom:14px;">Led creative on the 25th anniversary collection, built around hardware that had flown to space — headwear, jackets, and keychains.</p>
-      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);margin-bottom:14px;">Led creative on a custom whiskey that went to space: bottling, packaging, influencer and creator packaging, and marketing ads.</p>
-      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);">Led creative for the Starlink “on earth” apparel collection (fleece and outdoor technical gear), X collection capsules, and SpaceX Supper Club — a CES Las Vegas activation.</p>
-    </div>
-    <div>
-      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:#e8520a;margin-bottom:16px;">Role</div>
-      <p style="font-size:14px;line-height:1.85;color:rgba(240,235,226,0.65);margin-bottom:14px;">Creative Design Lead, Merchandise &amp; Events · SpaceX · Hawthorne, CA · Oct 2026 – Present</p>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;">
-        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#2fa84f;border:1px solid rgba(47,168,79,0.45);padding:5px 14px;">Led Creative</span>
-        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#2fa84f;border:1px solid rgba(47,168,79,0.45);padding:5px 14px;">Merchandise</span>
-        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#2fa84f;border:1px solid rgba(47,168,79,0.45);padding:5px 14px;">Events</span>
-        <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#2fa84f;border:1px solid rgba(47,168,79,0.45);padding:5px 14px;">Packaging</span>
-      </div>
-    </div>
-  </div>
-</div>
-
-
 <div id="modal-fanguard" style="display:none;">
   <div style="font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:#e8520a;display:flex;align-items:center;gap:12px;margin-bottom:20px;">
     <span style="display:inline-block;width:24px;height:1px;background:#e8520a;flex-shrink:0;"></span>
@@ -1509,7 +1511,7 @@ window.addEventListener('load', () => {
 });
 const maskObs = new IntersectionObserver((entries) => {
   entries.forEach(en => { if(en.isIntersecting){ showMasked(en.target); maskObs.unobserve(en.target); } });
-}, {threshold:0.35});
+}, {threshold:0.45, rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('[data-mask-reveal]').forEach(el => maskObs.observe(el));
 
 const revObs = new IntersectionObserver((entries) => {
@@ -1519,7 +1521,7 @@ const revObs = new IntersectionObserver((entries) => {
       e.target.classList.add('is-in');
     }
   });
-}, {threshold:0.18, rootMargin:'0px 0px -8% 0px'});
+}, {threshold:0.28, rootMargin:'0px 0px -12% 0px'});
 document.querySelectorAll('.reveal, .work-row').forEach(el => revObs.observe(el));
 
 /* AUGE-style hero loop */
@@ -1529,7 +1531,7 @@ document.querySelectorAll('.reveal, .work-row').forEach(el => revObs.observe(el)
   if(!wrap || !loop) return;
 
   let pos = 0;
-  const baseSpeed = reduce ? 0 : 1.65;
+  const baseSpeed = reduce ? 0 : 1.0;
   let dragging = false, lastX = 0, lastT = 0, dragVel = 0, moved = false, paused = false;
   let half = 0;
 
@@ -1611,7 +1613,7 @@ document.querySelectorAll('.reveal, .work-row').forEach(el => revObs.observe(el)
         el.textContent = (dec ? target.toFixed(dec) : Math.round(target)) + suffix;
         return;
       }
-      const dur = 1100;
+      const dur = 1600;
       const t0 = performance.now();
       function frame(now){
         const p = Math.min(1, (now - t0) / dur);
